@@ -80,7 +80,7 @@ Beats:
 2. Read the key sentence of the note aloud in full and show it on screen. “I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis.”
 3. He writes that near the end the AI moved faster than he could follow. Read his words aloud in full and show them on screen. “Claude far outpaced me near the finish line. No, Claude flew, and danced, and sparkled near that finish line.”
 4. Keep two numbers apart. The first number is lines of code. What he published, and what the machines checked, is code for a proof checker called Lean. The code has 175,187 files and about 17.4 million lines, which is a rounded number. It proves 818,755 theorems and lemmas, it has no comments, and the main file is 12 lines long.
-5. The second number is pages. The author says that a printed, human-style version ran past 250,000 pages. He kept that printout to himself, and nobody has checked it.
+5. The second number is pages. In a footnote of his note the author says that he amused himself and hit more than 250,000 pages with a written-out version of the argument, which Claude called a book. He did not post it, and the machine checks cover the Lean code only.
 6. The code proves five theorems. The first is the Riemann Hypothesis in the exact form defined by Mathlib, the public library of mathematics for Lean. The second writes the same statement out in full for the zeta function. The other three say the same kind of thing about Dirichlet L-functions, which count the primes in one class, such as the primes whose last digit is 7.
 
 Suggested picture. Four large numbers side by side, 175,187 files, 17.4 million lines, 818,755 theorems and 12 lines in the main file.

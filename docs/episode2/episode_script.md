@@ -99,7 +99,7 @@ Beats:
 > **[INSERT, CLIP B]**
 
 9. The other host says the reaction line. “A quarter of a million pages, and nobody on Earth who understands it yet.”
-10. The hosts then keep two numbers apart. The first number is pages. The author generated a printed, human-style version of the argument, and he says it ran past 250,000 pages. He kept that printout to himself, and nobody has checked it. He jokes that its Theorem 1 begins by noting that a real number that is different from one half is either bigger or smaller than one half. Aside. “That is a small library.”
+10. The hosts then keep two numbers apart. The first number is pages. The author writes in a footnote of his note that he amused himself and hit more than 250,000 pages with a written-out version of the argument, which Claude called a book. He did not post it, because he finds it inappropriate to post a massive unreadable text, and the machine checks cover the Lean code only. He adds that its Theorem 1 began by noting that a real number that is different from one half is either bigger or smaller than one half. Aside. “That is a small library.”
 11. The second number is lines of code. What he published, and what the machines checked, is the Lean code. The code has 175,187 files and about 17.4 million lines. It states and proves 818,755 theorems and lemmas. It has no comments at all. The main file is 12 lines long. Aside. “A tower of logic with a tiny flag on top.”
 12. The note gives a timeline. Its first entry is dated 6 October 2026 and its last entry, which says only “GRH”, is dated 16 November 2026. That is six weeks. The note also credits the earlier AI results of the autumn as a spark for the idea.
 13. The note thanks many people by name. Among them are Maksym Radziwiłł and Peter Sarnak, two mathematicians who commented on the autumn result in our last episode.
@@ -239,7 +239,7 @@ The hosts keep to these wordings.
 
 - Say “a claimed proof”, “machine-checked” and “still being digested” for the status of the result.
 - Say “accepted by several independent kernels” and “strong evidence” as the strongest words for the checking.
-- Say “the code has about 17.4 million lines” for what was published and checked, and “a printout of more than 250,000 pages that the author kept to himself” for the page count.
+- Say “the code has about 17.4 million lines” for what was published and checked, and “a written-out version of more than 250,000 pages that the author did not post” for the page count.
 - Say “the last runs were still under way on 21 November 2026” every time the checking is summed up.
 - Say “Dirichlet L-functions” when describing how far the generalized claim reaches.
 - Say “a published proof and about two years of acceptance” for the rules of the Clay prize.

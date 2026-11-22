@@ -8,7 +8,7 @@ Say the two cue lines in full and exactly as they are written in bold in the scr
 
 Describe the status of the result with the three phrases of the script, "a claimed proof", "machine-checked" and "still being digested". Start every sentence about what the proof does with one of the subjects that the script lists, "the claimed proof says", "according to the code", "according to the reader's map" or "according to the author".
 
-In the scene about what was announced, read both quotations from the note aloud in full, first the key sentence and then the finish line sentence. Keep the lines and the pages apart. The published and checked code has about 17.4 million lines. The printout has more than 250,000 pages and stayed with the author.
+In the scene about what was announced, read both quotations from the note aloud in full, first the key sentence and then the finish line sentence. Keep the lines and the pages apart. The published and checked code has about 17.4 million lines. The written-out version has more than 250,000 pages, and the author did not post it.
 
 In the scene called "Inside the repository", give each number and each name exactly as the script writes it, and say the names from the code in plain words.
 

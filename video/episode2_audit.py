@@ -26,10 +26,10 @@ CARD_RGB = mpl.colors.to_rgb(CARD)
 
 
 def cards(fig, r):
-    """The boxes of the cards of a figure, in pixels. A card is a rounded box in the card colour."""
+    """The boxes of the cards of a figure, in pixels. A card is a rounded box in the card colour, or one marked as a card."""
     out = []
     for q in fig.findobj(FancyBboxPatch):
-        if tuple(q.get_facecolor()[:3]) == CARD_RGB and q.get_visible():
+        if (tuple(q.get_facecolor()[:3]) == CARD_RGB or q.get_gid() == "card") and q.get_visible():
             out.append(q.get_window_extent(r))
     return out
 

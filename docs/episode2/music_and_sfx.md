@@ -47,7 +47,7 @@ The four effects of Part 1 stay in use. They are the whoosh for a change of part
 | Quiet mechanical keyboard typing burst, soft keys, steady rhythm, close and dry, no voice | 3 s | The main file of twelve lines and the quoted sentences as they are written out | `Quiet_mechanical_key` |
 | Deep airy whoosh rising slowly like a camera flying forward through open space, smooth, no impact | 3 s | Each flight of the camera to a new place in the landscape | `Deep_airy_whoosh_ris` |
 | Gentle shimmer of many tiny glass particles appearing, sparkling softly, airy and light | 3 s | The moment when the 175,187 files appear as dots | `Gentle_shimmer_of_ma` |
-| Paper pages riffling quickly like a thick stack being flipped through, dry and close | 2 s | The printout of more than 250,000 pages | `Paper_pages_riffling` |
+| Paper pages riffling quickly like a thick stack being flipped through, dry and close | 2 s | The written-out version of more than 250,000 pages | `Paper_pages_riffling` |
 | Low warm computer hum with a soft steady processing tone, calm, even, no beeps | 5 s | The kernel at work and the three runs that were still under way | `Low_warm_computer_hu` |
 | Soft low thud like a rubber stamp pressed on paper, single, short, dull | 1 s | The search results of zero for the word sorry and for axioms | `Soft_low_thud_like_a` |
 

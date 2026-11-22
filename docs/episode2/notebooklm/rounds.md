@@ -289,3 +289,35 @@ Marko asked for the third cut on YouTube as an unlisted video with its metadata.
 - The explorer is served by GitHub Pages at <https://markomanninen.github.io/riemann-hypothesis/>, from the branch `gh-pages` of the fork `markomanninen/riemann-hypothesis`. The branch holds a copy of `verification/explorer` at commit `05f729f3c` together with its built data of 129 MB. Twelve files of the live page were compared with the copy and are equal. The page was opened as a phone of 390 points in headless Chrome. It loads without an error in the console, has no sideways overflow and shows buttons 44 points high.
 
 Nobody has watched the uploaded video yet.
+
+## The page count and the two corrections of the narration, 22 November 2026
+
+Marko asked what the claim of 250,000 pages is and whether it is true. The author's note was read again. Its main text says “It being obviously inappropriate to attempt to post some massive unreadable travesty of "slop", I decided to only present Lean.” The footnote on the word slop says “I of course amused myself, and hit 250,000+ pages. Claude cutely called it the GRH … "book" — I looked at Theorem 1 and it began by noting that because the reals are totally ordered if σ ≠ 1/2 then σ > 1/2 or σ < 1/2.”
+
+The number is the author's own statement, and nobody else has seen that text. The scripts went beyond the note. They said that he kept a printout to himself and that nobody has checked it, and the narrator repeated it as “He kept that colossal printout all to himself, and literally nobody has checked it.” The note says neither. The two scripts and the two generation prompts now say what the note says.
+
+Marko decided that the narration is not generated again. A wrong passage is silenced when that works as sound, and otherwise the picture corrects it in text. He also asked for both corrections to stand out more, for the picture to say nothing about silencing, and he named the sentence about keeping the text as the fault, and the word “printed” as no fault.
+
+- `docs/episode2/notebooklm/v5_video_mute.txt` lists passages with the words to silence in square brackets. A passage is silenced in place and keeps its length, so no scene and no chapter time moves. It is silenced only when the narration lies 25 dB or more below its speech at both edges. The sentence about keeping the text meets this with 45 dB and is silenced for 4.55 seconds. The word “four” lies 3 dB below the speech at one edge, because it runs into the next word, so it stays audible.
+- A shared box states the fact on the picture. It has an orange border and a label, it measures its lines and stops the render when a line does not fit, and the audit now treats it as a card. The first version of the box had two lines that crossed its right border, which Marko saw in the still.
+- The scene of the five theorems shows the box “Correction of the narration” with the lines “Three of them are about Dirichlet L-functions, not four.” and “One more is about the zeta function, as the cards show.”
+- The scene of the two numbers shows, during the silenced seconds, the box “What the note says” with the lines “He decided to present the Lean code alone.” and “A massive text would be unreadable, he writes.” Its other texts speak of a written-out version that he did not post.
+
+What was checked.
+
+- The audit found no fault in the 40 scenes, and the cut check reports four cuts and no edge without a pause.
+- The sound of the finished file was transcribed from 3:10 to 3:52. It has “the other four say the same thing”, then “The author says that a printed, human-style version of this proof ran past 250,000 pages.”, and then “So, let's take a look inside the repository that actually was published.” The silenced sentence is absent, and the words on both sides of it are whole.
+- During the silenced seconds the finished sound lies between 33 and 39 dB below full level, which is the music, and the speech before and after lies around 20 dB below it.
+- Frames of the finished file were read as pictures at both scenes. Both boxes appear at their moments with their lines inside the borders.
+
+The corrected file was uploaded to YouTube as an unlisted video with the same metadata and thumbnail, and the first upload was deleted. Nobody has listened to the result yet.
+
+## The silence replaced by a cut, 22 November 2026
+
+Marko listened to the upload and objected to the five seconds of silence where the sentence had been silenced. A silenced sentence keeps its length, so the viewer has to wait through it.
+
+- The sentence “He kept that colossal printout all to himself, and literally nobody has checked it.” is now cut whole through the edit list. The cut runs from pause to pause, and the cut check reports five cuts and no edge without a pause. The narration is 4.5 seconds shorter.
+- The scene of the two numbers now lasts 10.5 seconds and ends half a second after the count is spoken. Its count starts when the narrator begins the sentence about the count, the two chips follow 1.9 seconds later and the box “What the note says” 2.4 seconds later, so the box stays for more than four seconds while the narrator speaks.
+- The mute list keeps one entry, the word “four”, which stays audible. No passage of this video is silenced.
+- Three scene files were rendered again, the scene of the two numbers and two tours whose frame counts changed by one frame.
+- The chapter times after 3:39 moved 4.5 seconds earlier, and the description on YouTube has the new times.

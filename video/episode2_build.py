@@ -140,7 +140,7 @@ def cues(name, at, length, kw):
         for t in at[2:5]: A("counter", t)
         A("tick", at[5]); A("tick", at[6])
     elif name == "X_five": A("tick", at[0]); A("tick", at[2]); A("chime", at[4])
-    elif name == "X_pages": A("pages", at[1]); A("thud", at[2])
+    elif name == "X_pages": A("pages", at[1]); A("thud", at[1] + 1.9)
     elif name == "X_tour":
         for t in at[1:]: A("fly", t - 0.2)
         if kw.get("clip") == "repo-map": A("shimmer", at[2] + 1.0)

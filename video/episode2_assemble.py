@@ -141,6 +141,48 @@ def load_drops(path, words, src=None):
     return settle(src, spans, words) if src and spans else spans
 
 
+QUIET_EDGE = 25.0  # dB below the speech that both edges of a silenced passage have to reach, the level of a pause in settle()
+
+
+def load_mutes(path, words, src):
+    """Read the mute list and return its passages of the narration, as (start, end, words, level).
+
+    A line holds a phrase of the narration with the words to silence in square brackets, such as
+    the other [four] say the same thing. The words outside the brackets only place the passage. A
+    silenced passage keeps its length, so every later moment of the narration stays where it was.
+    Word times of a transcript are off by up to a tenth of a second, so each edge moves to the
+    quietest moment near it, between the last sound that stays and the first sound that goes.
+
+    level is the louder of the two edges, in dB below the level of the speech. A passage works as
+    sound only when the narrator is quiet at both edges. Where one word runs into the next, an
+    edge would cut a sound in half, and the caller leaves such a passage audible (see QUIET_EDGE).
+    """
+    lv, speech = levels(src, hop=0.005); tokens = [w[0] for w in words]; out = []
+    at = lambda t: float(lv[max(0, int(t / 0.005) - 1):int(t / 0.005) + 2].max())  # the loudest of three steps of 5 ms around a moment
+    quietest = lambda t0, t1: (int(t0 / 0.005) + int(np.argmin(lv[int(t0 / 0.005):max(int(t0 / 0.005) + 1, int(t1 / 0.005))]))) * 0.005 + 0.0025
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        line = line.strip(); m = re.match(r"^(.*?)\[(.+?)\](.*)$", line)
+        if not line or line.startswith("#"):
+            continue
+        if not m:
+            raise SystemExit(f"The mute list line {line!r} marks no words with square brackets.")
+        before, gone, after = (norm(part) for part in m.groups()); goal = before + gone + after
+        best = max(range(len(words) - len(goal) + 1), key=lambda i: difflib.SequenceMatcher(None, " ".join(tokens[i:i + len(goal)]), " ".join(goal)).ratio())
+        score = difflib.SequenceMatcher(None, " ".join(tokens[best:best + len(goal)]), " ".join(goal)).ratio()
+        if score < 0.85:
+            raise SystemExit(f"The narration lacks the passage {line!r} of the mute list (best match {score:.2f}).")
+        # the transcript may split or join a word of the line, so the words to silence are looked up by themselves inside the passage
+        first = next((k for k in range(max(0, best - 2), best + len(goal) + 3) if tokens[k:k + len(gone)] == gone), None)
+        if first is None:
+            raise SystemExit(f"The words {' '.join(gone)!r} of the mute list are not in the narration at the passage {line!r}.")
+        last = first + len(gone) - 1
+        prev_end = words[first - 1][2] if first else 0.0; next_start = words[last + 1][1] if last + 1 < len(words) else words[last][2] + 0.5
+        a = quietest(max(prev_end - 0.08, words[first][1] - 0.12), words[first][1] + 0.05)
+        b = quietest(words[last][2] - 0.05, min(next_start + 0.08, words[last][2] + 0.25))
+        out.append((a, b, " ".join(tokens[first:last + 1]), speech - max(at(a), at(b))))
+    return sorted(out)
+
+
 def levels(src, hop=0.01):
     """Level of a narration in dB for every hundredth of a second, and the level of its speech.
 

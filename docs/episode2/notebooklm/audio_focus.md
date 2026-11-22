@@ -10,7 +10,7 @@ Describe the status of the result with the three phrases of the script, "a claim
 
 Introduce each person with the one line that the script gives for that person. Read every quotation exactly as the script gives it and name who said it.
 
-Say the numbers as the script writes them. The segment called "Inside the repository" walks through the published code, so give each of its numbers and names exactly, and say the names from the code in plain words. In the ceiling part say three numbers in this order, 12.2 million, then 11, then 1,000, and compare eleven with one thousand. Keep the pages and the lines apart. The printout has more than 250,000 pages and stayed with the author. The published and checked code has about 17.4 million lines.
+Say the numbers as the script writes them. The segment called "Inside the repository" walks through the published code, so give each of its numbers and names exactly, and say the names from the code in plain words. In the ceiling part say three numbers in this order, 12.2 million, then 11, then 1,000, and compare eleven with one thousand. Keep the pages and the lines apart. The written-out version has more than 250,000 pages, and the author did not post it. The published and checked code has about 17.4 million lines.
 
 Give the segment called "The shape of the argument" the most time. Take its four parts slowly and in the order of the script, and call them the mirror, the ceiling, the lattices and the engine. Say the whole chain once, in the recap at the end of that segment. Present a theta lift as a construction from number theory that awaits a plain explanation. Credit Claude with the length of the chain.
 

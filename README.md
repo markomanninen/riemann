@@ -78,7 +78,7 @@ The explainer video exists in two forms. The first keeps the pictures that Noteb
 | `video/episode2_assemble.py` | Places the inserts into a narration at its cue lines, cuts the phrases of an optional edit list, and names the cuts at which the speaker makes no pause |
 | `video/episode2_splice.py` | Joins a passage from one narration into another one |
 | `video/episode2_slide_fix.py` | Draws a corrected checklist slide over a wrong slide of a NotebookLM video |
-| `video/episode2_timeline.py` | The clock of the animated video. It applies the edit list to the narration and finds the moment at which the narrator says a phrase |
+| `video/episode2_timeline.py` | The clock of the animated video. It applies the edit list to the narration, silences the passages of the mute list and finds the moment at which the narrator says a phrase |
 | `video/episode2_scenes.py` | The scenes of the animated video, built on the theme and the helpers of Part 1 |
 | `video/episode2_render.py` | The schedule of the animated video, written as phrases of the narration, and the renderer |
 | `video/episode2_tours.py` | Records the camera tours of the code landscape from the tour files in `docs/episode2/tours/` and measures the clips for flicker |
@@ -104,7 +104,7 @@ The animated video is built from the narration of round v5, its Whisper transcri
 
 ```
 python3 video/episode2_tours.py            # tour clips into sources/episode2/tours/, each measured for flicker
-python3 video/episode2_timeline.py         # the cuts of the edit list, and whether each one lies in a pause
+python3 video/episode2_timeline.py         # the cuts of the edit list, whether each one lies in a pause, and the silenced passages
 python3 video/episode2_render.py list      # the schedule, scene by scene
 python3 video/episode2_render.py render all 6   # all scenes with six processes
 python3 video/episode2_audit.py            # text placement, overlaps, card borders, empty frames and contrast over clips

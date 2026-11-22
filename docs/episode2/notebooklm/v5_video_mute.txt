@@ -1,0 +1,5 @@
+# Passages of the round v5 video narration that say something the sources do not support and that
+# cannot be cut as whole sentences. The words in square brackets go silent when the narrator is
+# quiet on both sides of them, and otherwise they stay audible. The words around the brackets only
+# place the passage. The scene of that moment states the fact in text.
+the other [four] say the same thing about Dirichlet L functions

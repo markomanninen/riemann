@@ -129,6 +129,27 @@ def backdrop(ax, clip, start=0.0, left=0.0, bottom=0.0, dim=0.0, still=False, co
     return lambda t: im.set_data(picture(int(round(max(t, 0) * FPS2)), ramp(t, later[0], later[1]) if later else 0.0))
 
 
+def correction(ax, x, y, w, lines, label="Correction of the narration", size=12.5):
+    """A box that states a fact which the narration gets wrong, with its lower left corner at (x, y). Returns its artists.
+
+    Every such box looks the same, so a viewer knows it at a glance. It has an orange border, a
+    label and the correct statement. The box says what is true and leaves the sound out of it.
+    The box measures its lines. A line has to end 0.3 units before the right border, as it starts
+    0.3 units after the left one, and the scene stops with a message when a line is longer.
+    """
+    h = 0.5 + 0.32 * len(lines); tint = tuple(c + 0.10 * (o - c) for c, o in zip(mpl.colors.to_rgb(CARD), mpl.colors.to_rgb(ORANGE)))
+    r = ax.figure.canvas.get_renderer(); to_units = ax.transData.inverted()
+    for line in lines:
+        probe = ax.text(x + 0.3, y, line, fontsize=size); b = probe.get_window_extent(r); probe.remove()
+        right = to_units.transform((b.x1, b.y0))[0]
+        if right > x + w - 0.3:
+            raise SystemExit(f"The correction line {line!r} ends at {right:.2f}, and the box leaves room up to {x + w - 0.3:.2f}. Shorten the line.")
+    out = [ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.12", fc=tint, ec=ORANGE, lw=1.6, gid="card")),  # the audit keeps its text inside
+           kicker(ax, x + 0.3, y + h - 0.25, label, ORANGE)]
+    out += [ax.text(x + 0.3, y + h - 0.58 - 0.32 * i, line, fontsize=size, color=INK, va="center") for i, line in enumerate(lines)]
+    return out
+
+
 def tick(ax, x, y, s=0.16, color=GREEN, lw=3.2):
     """A check mark."""
     return ax.plot([x - s, x - s * 0.3, x + s], [y, y - s * 0.7, y + s * 0.8], color=color, lw=lw, solid_capstyle="round",
@@ -343,7 +364,8 @@ def X_five(fig, T, at):
 
     The narrator says that the other four theorems are about Dirichlet L-functions. The main file
     has one more about the zeta function and three about Dirichlet L-functions, so the picture
-    shows that split and a note names the difference.
+    shows that split and a correction box states it. The word four stays audible, because it runs
+    into the words around it and a silenced word would cut them.
     """
     ax = canvas2(fig, 3); head(ax, "The claimed proof says it proves five theorems")
     card(ax, 0.8, 0.7, 7.6, 5.75)
@@ -353,12 +375,11 @@ def X_five(fig, T, at):
     rest = []
     for i in range(4):
         x = 1.2 + i * 1.74; c = BLUE if i == 0 else PURPLE
-        rest += [ax.add_patch(FancyBboxPatch((x, 2.95), 1.58, 1.35, boxstyle="round,pad=0,rounding_size=0.14", fc=CARD, ec=c, lw=1.4)),
-                 ax.text(x + 0.79, 3.78, str(i + 2), fontsize=26, color=c, family=HEAD, ha="center", va="center"),
-                 ax.text(x + 0.79, 3.22, "zeta function" if i == 0 else "L-functions", fontsize=9.5, color=MUTED, ha="center", va="center")]
-    r2 = ax.text(1.2, 2.3, "One more writes the hypothesis out for the zeta function.\nThree say the same kind of thing about Dirichlet L-functions.", fontsize=12.5, color=INK, va="center", linespacing=1.45)
-    note = ax.text(1.2, 4.52, "The narrator says four here. The code has one and three.", fontsize=11.5, color=ORANGE, weight="semibold", va="center")
-    done = chip(ax, 1.2, 0.95, 3.6, 0.72, "machine-checked", ec=GREEN, size=15.5, color=GREEN, alpha=0)
+        rest += [ax.add_patch(FancyBboxPatch((x, 3.07), 1.58, 1.35, boxstyle="round,pad=0,rounding_size=0.14", fc=CARD, ec=c, lw=1.4)),
+                 ax.text(x + 0.79, 3.9, str(i + 2), fontsize=26, color=c, family=HEAD, ha="center", va="center"),
+                 ax.text(x + 0.79, 3.34, "zeta function" if i == 0 else "L-functions", fontsize=9.5, color=MUTED, ha="center", va="center")]
+    r2 = correction(ax, 1.2, 1.76, 6.8, ["Three of them are about Dirichlet L-functions, not four.", "One more is about the zeta function, as the cards show."])
+    done = chip(ax, 1.2, 0.88, 3.6, 0.72, "machine-checked", ec=GREEN, size=15.5, color=GREEN, alpha=0)
     card(ax, 8.8, 0.7, 6.4, 5.75); kk = kicker(ax, 9.2, 5.95, "A Dirichlet L-function counts primes in one class", PURPLE)
     P = set(primes_upto(100)); cells = {}
     for n in range(1, 101):
@@ -368,7 +389,7 @@ def X_five(fig, T, at):
     cap = ax.text(9.2, 1.05, "for example, the primes whose last digit is 7", fontsize=13.5, color=INK, va="center")
     seven = [n for n in sorted(P) if n % 10 == 7]
     def up(t):
-        show(r1, ramp(t, at[0])); r1b.set_alpha(ramp(t, at[1])); show(rest, ramp(t, at[2])); r2.set_alpha(ramp(t, at[2] + 0.4)); note.set_alpha(ramp(t, at[2] + 0.4)); kk.set_alpha(ramp(t, at[2] + 1.5))
+        show(r1, ramp(t, at[0])); r1b.set_alpha(ramp(t, at[1])); show(rest, ramp(t, at[2])); show(r2, ramp(t, at[2] + 0.4)); kk.set_alpha(ramp(t, at[2] + 1.5))
         for n, (r, lab) in cells.items():
             show([r, lab], ramp(t, at[2] + 1.5))
             on = n in seven and t > at[3] + seven.index(n) * 0.25
@@ -379,20 +400,32 @@ def X_five(fig, T, at):
 
 
 def X_pages(fig, T, at):
-    """The second number, pages. at: label, the count, kept and unchecked."""
-    ax = canvas2(fig, 3); head(ax, "The second number is pages", "A printed version in the style of a human proof exists as well.")
+    """The second number, pages. at: the label, the sentence about the count.
+
+    A footnote of the author's note says that he amused himself and hit more than 250,000 pages,
+    and that Claude called the text a book. The note says that he decided to present only Lean.
+    The narrator then said that the author kept the text to himself and that nobody has checked
+    it. The note says neither. It says that he found a massive unreadable text inappropriate to
+    post and decided to present Lean alone. That sentence is cut from the narration by the edit
+    list, so the scene ends half a second after the count is spoken. The count, the two chips and
+    the box with what the note says therefore appear while the narrator speaks the sentence about
+    the count, and the box stays for more than four seconds.
+    """
+    ax = canvas2(fig, 3); head(ax, "The second number is pages", "The author's note also mentions a written-out version, which he did not post.")
     A = [card(ax, 0.8, 0.7, 6.9, 5.75), kicker(ax, 1.25, 5.95, "Lines of Lean code", BLUE),
          ax.text(1.25, 4.75, "17.4 million", fontsize=50, color=BLUE, family=HEAD, va="center"), ax.text(1.25, 3.8, "lines in 175,187 files", fontsize=15, color=MUTED, va="center")]
     A2 = [chip(ax, 1.25, 2.3, 2.6, 0.7, "published", ec=GREEN, size=14.5), chip(ax, 4.05, 2.3, 3.3, 0.7, "machine-checked", ec=GREEN, size=14.5)]
-    B = [card(ax, 8.3, 0.7, 6.9, 5.75), kicker(ax, 8.75, 5.95, "Pages of the printed version", ORANGE)]
-    num = ax.text(8.75, 4.75, "", fontsize=46, color=ORANGE, family=HEAD, va="center"); sub = ax.text(8.75, 3.8, "pages, according to the author", fontsize=15, color=MUTED, va="center")
-    B2 = [chip(ax, 8.75, 2.3, 3.4, 0.7, "kept by the author", ec=RED, size=14.5), chip(ax, 12.35, 2.3, 2.5, 0.7, "unchecked", ec=RED, size=14.5)]
+    B = [card(ax, 8.3, 0.7, 6.9, 5.75), kicker(ax, 8.75, 5.95, "Pages of the written-out version", ORANGE)]
+    num = ax.text(8.75, 4.75, "", fontsize=46, color=ORANGE, family=HEAD, va="center"); sub = ax.text(8.75, 3.8, "pages, according to the author's note", fontsize=15, color=MUTED, va="center")
+    B2 = [chip(ax, 8.75, 2.3, 2.3, 0.7, "not posted", ec=RED, size=14.5), chip(ax, 11.25, 2.3, 3.5, 0.7, "no machine check", ec=RED, size=14.5)]
+    note = correction(ax, 8.75, 0.95, 6.0, ["He decided to present the Lean code alone.", "A massive text would be unreadable, he writes."], label="What the note says")
     stack = [ax.plot([13.5, 14.8], [3.45 + i * 0.045] * 2, color="#b9b3a4", lw=1.2, alpha=0)[0] for i in range(26)]
     def up(t):
         show(A, 1); [show(c, 1) for c in A2]; show(B, ramp(t, at[0]))
-        s = (t - at[1]) / 2.4; num.set_alpha(ramp(t, at[1], 0.3)); num.set_text("over " + count(250000, s) if s > 0 else ""); sub.set_alpha(ramp(t, at[1] + 0.5))
+        s = (t - at[1]) / 1.8; num.set_alpha(ramp(t, at[1], 0.3)); num.set_text("over " + count(250000, s) if s > 0 else ""); sub.set_alpha(ramp(t, at[1] + 0.4))
         for i, l in enumerate(stack): l.set_alpha(0.9 if ease(s) * len(stack) > i and s > 0 else 0)
-        for c in B2: show(c, ramp(t, at[2]))
+        for c in B2: show(c, ramp(t, at[1] + 1.9))
+        show(note, ramp(t, at[1] + 2.4))
     return up
 
 

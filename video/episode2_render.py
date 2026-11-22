@@ -66,7 +66,7 @@ def schedule():
     add("the claimed proof says it proves five theorems", X_five,
         at=A("the first is the riemann hypothesis", "which is the public library", "the other four say the same thing",
              "like say all the primes whose last digit is seven", "the result is heavily machine checked"))
-    add("but then there is the second number", X_pages, at=A("pages the author says", "ran past 250000 pages", "he kept that colossal printout"))
+    add("but then there is the second number", X_pages, at=A("pages the author says", "the author says that a printed"))
     # ---- chapter 4, inside the repository
     add("so lets take a look inside the repository", X_chapter, num=4, sub="175,187 files, counted and searched", clip="cards", start=14.0)
     add("every number here was counted", X_tour, chapter=4, clip="repo-map",
