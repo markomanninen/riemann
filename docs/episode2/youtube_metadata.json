@@ -1,0 +1,24 @@
+{
+ "title": "Predicting Primes Part 2 – The Claimed Riemann Hypothesis Proof That Nobody Has Read",
+ "description": "On Friday 20 November 2026 the mathematician Levent Alpöge published a claimed proof of the Riemann Hypothesis, which he found working with the AI model Claude. He published it entirely as computer code for the proof checker Lean, in 175,187 files and about 17.4 million lines. Several independent programs have accepted the code, and no human has read it from start to finish.\n\nThis video tells what was announced, what the published code contains, how a machine checks a proof and what such a check leaves open. It follows the shape of the argument as the author's note describes it, and it ends with the reactions of mathematicians and with what has to happen next. The pictures of the code show every file as one dot in a landscape, drawn from the import lines of the files.\n\nThe same landscape is open for exploring in the browser. Selecting a file there shows the files it rests on, the files built on it and its statements.\nhttps://markomanninen.github.io/riemann-hypothesis/\n\nThe proof is a claim. The last machine checks were still under way on 21 November 2026.\n\nPart 1 explains the Riemann Hypothesis itself and the result of autumn 2026.\nhttps://youtu.be/i6QUqaLGw-8\n\nChapters\n0:00 The news\n0:59 Where Part 1 left us\n1:52 What was announced\n3:45 Inside the repository\n5:47 How a machine checks a proof\n7:00 The shape of the argument\n9:23 Reactions and what comes next\n12:27 Credits\n\nSources\nLevent Alpöge, “remark”, with the Lean code, 20 November 2026, https://alpo.ge/remark.pdf\nThe numbers of the code were counted from its files or come from the notes of the people who check it.\nAndrew Sutherland of MIT reported the first machine checks and spoke to Scientific American.\nThe explorer of the landscape, with the scripts that build its data, https://github.com/markomanninen/riemann-hypothesis/tree/main/verification/explorer\n\nReaction excerpts\nShort excerpts from these YouTube videos are used for commentary and education, and all rights remain with their makers.\nLektor Lainz https://youtu.be/eyDKuSdB9Tk\nThe Pretrained Pod https://youtu.be/74e_cdErfvo\nZeta Explained https://youtu.be/DsDSxUDuXFQ\nHissera https://youtu.be/B6mus94uce4\nSitcomexe https://youtu.be/lzXtBlLij_8\nDylan Bradley https://youtu.be/MZ_LChGzBSQ\nDr. Samuel Allen Alexander https://youtu.be/_FrHwi9ZVtg\nWorld Science Festival https://youtu.be/GXTC-G_oOtQ\nNumberphile https://youtu.be/sMZMpsHeFKc\nOneironaut https://youtu.be/V71iiqTfRwg\nWes Roth https://youtu.be/xjX3jESpZqs\nSciencePetr https://youtu.be/p0dPPhzRBm4\nThe Math Sorcerer https://youtu.be/Y8A5L5og_mk\nMartin Weiss https://youtu.be/P8MJEShDaK4\nDwarkesh Clips, with Grant Sanderson, recorded earlier https://youtu.be/j45eJqAi-tw\nDwarkesh Clips, with Terence Tao, recorded earlier https://youtu.be/PU1LMVGcyXA\n\n© 2026 Marko T. Manninen",
+ "tags": [
+  "Riemann Hypothesis",
+  "Riemann Hypothesis proof",
+  "Levent Alpöge",
+  "Claude",
+  "Lean",
+  "Lean 4",
+  "proof checker",
+  "formal verification",
+  "AI mathematics",
+  "prime numbers",
+  "zeta function",
+  "Dirichlet L-functions",
+  "number theory",
+  "math explainer",
+  "Predicting Primes"
+ ],
+ "categoryId": "27",
+ "defaultLanguage": "en",
+ "defaultAudioLanguage": "en"
+}

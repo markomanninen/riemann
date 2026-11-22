@@ -65,7 +65,7 @@ Interview excerpts are used for commentary and education, and all rights to them
 
 Part 2 covers the claimed proof of the Riemann Hypothesis that Levent Alpöge published as Lean code on 20 November 2026. It consists of a long NotebookLM audio episode and an explainer video, with short reaction excerpts from YouTube placed at spoken cue lines.
 
-The explainer video exists in two forms. The first keeps the pictures that NotebookLM made. The second, the animated video, keeps only the narration and shows its own scenes in the visual system of Part 1. Some of these scenes fly over a landscape of the published code, in which every file is a dot. The landscape comes from the proof explorer of the `riemann-hypothesis` repository.
+The explainer video exists in two forms. The first keeps the pictures that NotebookLM made. The second, the animated video, keeps only the narration and shows its own scenes in the visual system of Part 1. Some of these scenes fly over a landscape of the published code, in which every file is a dot. The landscape comes from the proof explorer of the `riemann-hypothesis` repository. The explorer is open in the browser at <https://markomanninen.github.io/riemann-hypothesis/>.
 
 | Path | Contents |
 |---|---|
@@ -88,6 +88,10 @@ The explainer video exists in two forms. The first keeps the pictures that Noteb
 | `scripts/episode2_run.sh` | One full round, from upload through generation, download, Whisper transcription and check to assembly |
 | `scripts/episode2_check.py` | Checks a transcript against the facts and cue lines of the script |
 | `scripts/subs_to_text.py` | Turns YouTube subtitles into timestamped text for choosing excerpts |
+| `docs/episode2/youtube_metadata.json` | Title, description with chapters and source links, and tags of the animated video on YouTube |
+| `scripts/youtube_upload.py` | Uploads a video file to YouTube with the metadata of a JSON file, as private unless told otherwise |
+| `scripts/youtube_metadata.py` | Shows or changes the texts and the thumbnail of a video that is already on YouTube |
+| `video/thumbnails.py` | Renders the thumbnails of both parts into `build/thumbnails/` |
 
 The source videos go into `sources/episode2/video/` and `sources/episode2/heads/`, downloads and transcripts stay in `sources/episode2/` and `transcripts/episode2/`, and results are written to `build/episode2/`. All of these folders are outside git. A round needs `ffmpeg`, `uvx` for the NotebookLM and Whisper tools, and a signed-in NotebookLM profile.
 
@@ -105,6 +109,13 @@ python3 video/episode2_render.py list      # the schedule, scene by scene
 python3 video/episode2_render.py render all 6   # all scenes with six processes
 python3 video/episode2_audit.py            # text placement, overlaps, card borders, empty frames and contrast over clips
 python3 video/episode2_build.py            # build/episode2/Predicting_Primes_Part_2.mp4
+```
+
+The finished video goes to YouTube with its metadata and its thumbnail. The chapter times in `youtube_metadata.json` belong to one build, so check them against `python3 video/episode2_render.py list` after a change of the narration or the inserts.
+
+```
+python3 video/thumbnails.py                # build/thumbnails/thumb_part2.jpg
+python3 scripts/youtube_upload.py build/episode2/Predicting_Primes_Part_2.mp4 docs/episode2/youtube_metadata.json --privacy unlisted --thumbnail build/thumbnails/thumb_part2.jpg
 ```
 
 Reaction excerpts are used for commentary and education, and all rights to them remain with their makers.

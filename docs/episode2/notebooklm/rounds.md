@@ -278,3 +278,14 @@ What was checked after these corrections.
 - Frames of the finished file were read as pictures at the note of the five theorems, at three moments of the search scene, at four moments of the closing lines and at four moments of the credits. The note stands between the first theorem and the other four, the panel shows the ride faintly behind its text, the landscape spans the screen when the second closing line has been read, and the credits stand over the faint landscape.
 
 Nobody has listened to the result or watched it in motion since these corrections.
+
+## Unlisted upload and the explorer page, 22 November 2026
+
+Marko asked for the third cut on YouTube as an unlisted video with its metadata. He also asked for the explorer of the code landscape to be published on his fork and named in the description.
+
+- `scripts/youtube_upload.py` uploaded `build/episode2/Predicting_Primes_Part_2.mp4` with `docs/episode2/youtube_metadata.json` and the thumbnail `build/thumbnails/thumb_part2.jpg`. YouTube reports the video as unlisted, processed in HD, 12 minutes 44 seconds long, not made for kids, in the category Education and in English. The description on YouTube equals the file. `python3 scripts/youtube_metadata.py --recent` lists the video with its id.
+- The chapter times of the description were computed from the timeline of this build.
+- The upload carries the sound of the third cut. Four of the seven music tracks of `docs/episode2/music_and_sfx.md` are stand-ins, and eight of the twelve effects are stand-ins or left out. YouTube gives every uploaded file its own address, so a cut with the new sounds is a new upload.
+- The explorer is served by GitHub Pages at <https://markomanninen.github.io/riemann-hypothesis/>, from the branch `gh-pages` of the fork `markomanninen/riemann-hypothesis`. The branch holds a copy of `verification/explorer` at commit `05f729f3c` together with its built data of 129 MB. Twelve files of the live page were compared with the copy and are equal. The page was opened as a phone of 390 points in headless Chrome. It loads without an error in the console, has no sideways overflow and shows buttons 44 points high.
+
+Nobody has watched the uploaded video yet.
