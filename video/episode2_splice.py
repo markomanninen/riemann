@@ -43,7 +43,7 @@ def keep_ranges(a, b, drops):
 def load(side):
     audio = Path(need(ROOT / side["audio"]))
     words = load_words(need(ROOT / side["words"]))
-    drops = load_drops(need(ROOT / side["drop"]), words) if side.get("drop") else []
+    drops = load_drops(need(ROOT / side["drop"]), words, audio) if side.get("drop") else []
     return audio, words, drops
 
 

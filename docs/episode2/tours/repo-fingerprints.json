@@ -1,0 +1,10 @@
+{
+  "title": "A folder with a generated name and the longest file",
+  "captions": false,
+  "steps": [
+    {"view": "mountain", "move": 0, "hold": 0, "select": false},
+    {"orbit": -14, "move": 6.2},
+    {"area": "Lemmata.MiscLemmasQ", "move": 2.6, "hold": 2.0, "maxDot": 10},
+    {"module": "Formalism.HermitianCurvature.HermitianCurvatureProofs.IsAdmissibleSplittingCharPairMulTwist", "move": 2.8, "hold": 5, "maxDot": 10}
+  ]
+}

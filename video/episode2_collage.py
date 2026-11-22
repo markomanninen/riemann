@@ -15,6 +15,13 @@ Each insert is a list of cuts. A cut names the source video, one or more time ra
 the speaker and a second caption line. Cut points come from Whisper word timestamps, see
 docs/episode2/production_sheet.md.
 
+The words decide where a cut starts and ends, so the picture of the source can change shot a few
+frames inside the cut, which shows as a flash of another picture. A cut can therefore name the part
+of each range whose picture is shown, as "picture": [[from, to]], one pair per range or null. The
+first frame of that part is held from the start of the range and its last frame to the end, while
+the sound runs over the whole range. "strip" sets how dark the caption strip of a cut is, from 0 to
+1, for a picture such as a page of text that would show through the usual strip.
+
 Every change of clip is marked for the eye and for the ear. An insert with several clips opens with
 a title card and a whoosh, a red band sweeps across the picture with a short whoosh between two
 clips, and a bell closes the insert before the narration returns.
@@ -96,8 +103,9 @@ def caption_filter(tmp, tag, cut, banner):
     label_text = ("RECORDED EARLIER, " + cut["earlier"].upper()) if cut.get("earlier") else cut.get("date", "20 NOVEMBER 2026")
     label = textfile(tmp, f"{tag}_label.txt", label_text)
     bold, reg = esc(BOLD), esc(REG)
+    strip = cut.get("strip", 0.62)  # how dark the caption strip is. A page of text behind it needs a darker strip than a face.
     parts = [
-        f"drawbox=x=0:y={H - 150}:w={W}:h=150:color=black@0.62:t=fill",
+        f"drawbox=x=0:y={H - 150}:w={W}:h=150:color=black@{strip}:t=fill",
         f"drawbox=x=0:y={H - 150}:w=10:h=150:color={RED}@1:t=fill",
         f"drawtext=fontfile='{bold}':textfile='{who}':fontcolor=white:fontsize=40:x=44:y={H - 128}",
         f"drawtext=fontfile='{reg}':textfile='{where}':fontcolor=0xE6E6E6:fontsize=26:x=44:y={H - 72}",
@@ -105,7 +113,7 @@ def caption_filter(tmp, tag, cut, banner):
     ]
     if cut.get("label") is not False:
         parts.append(f"drawtext=fontfile='{reg}':textfile='{label}':fontcolor=white:fontsize=20:x=w-tw-44:y=40:"
-                     f"box=1:boxcolor=black@0.55:boxborderw=10")
+                     f"box=1:boxcolor=black@{max(0.55, strip)}:boxborderw=10")
     return ",".join(parts)
 
 
@@ -123,12 +131,22 @@ def cut_clip(tmp, tag, cut, banner):
         part = Path(tmp) / f"{tag}_{i}.mp4"
         d = b - a
         gain = max(-12.0, min(18.0, SPEECH_DB - mean_level(src, a, d)))
-        vf = (f"scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=black,"
-              f"setsar=1,fps={FPS}," + caption_filter(tmp, f"{tag}_{i}", cut, banner))
+        size = (f"scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=black,"
+                f"setsar=1,fps={FPS}")
+        vf = size + "," + caption_filter(tmp, f"{tag}_{i}", cut, banner)
+        shown = (cut.get("picture") or [None] * len(cut["ranges"]))[i]
         for _ in range(3):
             af = (f"aresample=48000,volume={gain:.1f}dB,alimiter=limit=0.89,"
                   f"afade=t=in:st=0:d=0.03,afade=t=out:st={max(0.0, d - 0.05):.3f}:d=0.05")
-            encode(["-ss", f"{a:.3f}", "-i", src, "-t", f"{d:.3f}", "-vf", vf, "-af", af], part)
+            if shown:
+                # the picture comes from a part of the range, and its first and last frames are held over the rest
+                p0, p1 = max(a, shown[0]), min(b, shown[1])
+                hold = f"tpad=start_mode=clone:start_duration={p0 - a:.3f}:stop_mode=clone:stop_duration={b - p1 + 0.5:.3f},trim=duration={d:.3f},setpts=PTS-STARTPTS"
+                graph = f"[1:v]{size},{hold},{caption_filter(tmp, f'{tag}_{i}', cut, banner)}[v];[0:a]{af}[a]"
+                encode(["-ss", f"{a:.3f}", "-t", f"{d:.3f}", "-i", src, "-ss", f"{p0:.3f}", "-t", f"{p1 - p0:.3f}", "-i", src,
+                        "-filter_complex", graph, "-map", "[v]", "-map", "[a]", "-t", f"{d:.3f}"], part)
+            else:
+                encode(["-ss", f"{a:.3f}", "-i", src, "-t", f"{d:.3f}", "-vf", vf, "-af", af], part)
             # The limiter lowers the level of speech with strong peaks, so measure again and add the rest.
             short = SPEECH_DB - mean_level(part, 0, d)
             if short < 1.0:

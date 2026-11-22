@@ -1,0 +1,9 @@
+{
+  "title": "Riding down from the summit, file by file",
+  "captions": false,
+  "labels": false,
+  "steps": [
+    {"view": "mountain", "move": 0, "hold": 0.4},
+    {"chain": "longest", "to": 12, "ride": true, "smooth": 2.5, "move": 2.4, "hop": 1.9, "hold": 1.5, "dim": 0.5}
+  ]
+}

@@ -1,0 +1,29 @@
+{
+ "title": "Opening view of the whole proof, with the landscape in the right third of the frame, clear of the text on the left",
+ "captions": false,
+ "labels": false,
+ "steps": [
+  {
+   "view": "mountain",
+   "move": 0,
+   "hold": 0.5,
+   "camera": {
+    "tx": -1.771,
+    "ty": -0.357,
+    "d": 5.6,
+    "az": -1.12
+   }
+  },
+  {
+   "view": "mountain",
+   "move": 28,
+   "hold": 1,
+   "camera": {
+    "tx": -1.239,
+    "ty": -0.764,
+    "d": 4.7,
+    "az": -0.74
+   }
+  }
+ ]
+}

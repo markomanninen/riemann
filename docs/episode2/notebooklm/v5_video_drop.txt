@@ -1,8 +1,9 @@
 # Edit list for the round v5 video. Each line is a passage that the script lacks or that is wrong.
-# The wording follows the Whisper transcript.
+# The wording follows the Whisper transcript. Every cut runs from one pause of the narrator to the
+# next, because a cut inside a sentence is audible. Three glosses that the script lacks stay in for
+# that reason: "which acts as a strict mathematical speed limit", "undeniably", and the gloss of
+# theta lifts, whose whole sentence is cut instead.
 This explainer asks one big question.
 According to the code, the difference between them is just about 11%.
-which acts as a strict mathematical speed limit,
-that allows mathematicians to move a problem from one space into a simpler one.
+Remember, a theta lift is a construction from number theory ||| from one space into a simpler one.
 Just for a bit of context, the Langlands program ||| blends number theory with geometric shapes.
-undeniably

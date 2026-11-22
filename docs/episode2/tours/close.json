@@ -1,0 +1,29 @@
+{
+ "title": "Closing view, pulling back from the whole proof, with the landscape in the right third of the frame",
+ "captions": false,
+ "labels": false,
+ "steps": [
+  {
+   "view": "mountain",
+   "move": 0,
+   "hold": 0.5,
+   "camera": {
+    "tx": -1.239,
+    "ty": -0.764,
+    "d": 4.7,
+    "az": -0.74
+   }
+  },
+  {
+   "view": "mountain",
+   "move": 28,
+   "hold": 1,
+   "camera": {
+    "tx": -1.913,
+    "ty": -0.109,
+    "d": 6.2,
+    "az": -1.25
+   }
+  }
+ ]
+}

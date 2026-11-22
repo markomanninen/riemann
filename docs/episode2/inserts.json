@@ -223,8 +223,15 @@
       381.08
      ]
     ],
+    "picture": [
+     [
+      367.07,
+      381.0
+     ]
+    ],
     "who": "SciencePetr",
     "where": "quoting James Maynard of Oxford from the New York Times",
+    "strip": 0.92,
     "date": "21 NOVEMBER 2026"
    },
    {
@@ -257,6 +264,12 @@
      [
       606.12,
       616.04
+     ]
+    ],
+    "picture": [
+     [
+      606.12,
+      615.85
      ]
     ],
     "who": "Tony Padilla",

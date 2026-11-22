@@ -1,0 +1,9 @@
+{
+  "title": "The largest and the smallest library on the map",
+  "captions": false,
+  "steps": [
+    {"view": "map", "move": 0, "hold": 2.4},
+    {"area": "Development", "move": 2.6, "hold": 5.0, "maxDot": 10},
+    {"area": "Lemmata", "move": 2.6, "hold": 3.5, "maxDot": 10}
+  ]
+}

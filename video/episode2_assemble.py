@@ -3,6 +3,7 @@
 Usage:
   python3 video/episode2_assemble.py audio NARRATION.m4a WORDS.json OUT.m4a [DROP.txt]
   python3 video/episode2_assemble.py video NARRATION.mp4 WORDS.json OUT.mp4 [DROP.txt]
+  python3 video/episode2_assemble.py check NARRATION WORDS.json DROP.txt
 
 WORDS.json is a Whisper transcript of the narration with word timestamps. The script finds each cue
 line in the transcript, cuts the narration right after the cue, and puts the matching insert from
@@ -13,6 +14,14 @@ Each phrase is found in the transcript and cut out of the narration, from its fi
 A line of the form  FIRST WORDS ||| LAST WORDS  cuts a longer passage, from the start of the first
 phrase to the end of the last one. Lines that start with # are notes. A phrase that the transcript
 lacks is reported and skipped.
+
+A cut sounds clean only when the speaker pauses on both sides of it. A cut that starts right after
+a word or ends right at the next one clips the word and leaves the melody of the sentence hanging.
+The check mode measures the level of the narration that stays, right before and right after every
+cut, and names the edges without a pause. The audio and video modes print the same warning. Such a
+passage is cut as a whole sentence instead, from pause to pause, or it stays in. Before the check,
+the edges of every cut are moved into the pauses next to them, because the word times of a
+transcript are off by up to a tenth of a second.
 """
 import difflib
 import json
@@ -21,6 +30,8 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from paths import build_dir, need  # noqa: E402
@@ -102,8 +113,11 @@ def find_span(words, phrase, used):
     return best
 
 
-def load_drops(path, words):
-    """Read the edit list and return the time spans to cut, in time order."""
+def load_drops(path, words, src=None):
+    """Read the edit list and return the time spans to cut, in time order.
+
+    With the narration given as src, the edges of every cut are moved into the pauses next to them.
+    """
     spans = []
     for line in Path(path).read_text(encoding="utf-8").splitlines():
         phrase = line.strip()
@@ -123,7 +137,86 @@ def load_drops(path, words):
         print(f"drop {int(a // 60):02d}:{a % 60:05.2f} to {int(b // 60):02d}:{b % 60:05.2f} "
               f"({b - a:.1f} s, match {score:.2f}): {phrase[:60]!r}")
         spans.append((a, b))
-    return sorted(spans)
+    spans = sorted(spans)
+    return settle(src, spans, words) if src and spans else spans
+
+
+def levels(src, hop=0.01):
+    """Level of a narration in dB for every hundredth of a second, and the level of its speech.
+
+    The speech level is the level that one tenth of the narration exceeds.
+    """
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(src), "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
+                         capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.int16).astype(np.float32) / 32768; k = int(16000 * hop); n = len(x) // k
+    lv = 20 * np.log10(np.maximum(1e-6, np.sqrt((x[:n * k].reshape(n, k) ** 2).mean(axis=1))))
+    return lv, float(np.percentile(lv, 90))
+
+
+def mean_db(lv, t0, t1, hop=0.01):
+    part = lv[max(0, int(round(t0 / hop))):max(0, int(round(t1 / hop)))]
+    return 10 * float(np.log10(np.mean(10 ** (part / 10)))) if len(part) else -120.0
+
+
+def settle(src, spans, words=None, quiet=25.0, least=0.12, air=0.06, reach=0.30, hop=0.01):
+    """Move the edges of the cuts into the pauses of the speaker next to them.
+
+    Word times of a transcript are off by up to a tenth of a second, so an edge placed by them can
+    clip the tail of a word or keep the first sound of a word that goes. A pause is a stretch of at
+    least 0.12 s in which the narration lies 25 dB below its speech. An edge inside a pause keeps
+    0.06 s of air to the word that stays. An edge next to a pause moves into it when the pause lies
+    on the side of the sound that stays, at most 0.3 s away, and the sound between the two is only
+    a tail or an onset, 12 dB or more below the speech. An edge without such a pause is left where
+    it is, and cuts_in_speech names it.
+    """
+    lv, speech = levels(src, hop); calm = lv <= speech - quiet; pauses = []; i = 0
+    while i < len(calm):
+        if calm[i]:
+            j = i
+            while j < len(calm) and calm[j]: j += 1
+            if (j - i) * hop >= least: pauses.append((i * hop, j * hop))
+            i = j
+        else:
+            i += 1
+    faint = lambda t0, t1: mean_db(lv, t0, t1, hop) <= speech - 12
+
+    out = []
+    for a, b in spans:
+        inside = [q for q in pauses if q[0] <= a <= q[1]]
+        earlier = [q for q in pauses if q[1] < a <= q[1] + reach and faint(q[1], a)]   # the pause ends just before the edge
+        if inside: a = min(max(a, inside[0][0] + air), inside[0][1] - 0.03)
+        elif earlier: a = max(earlier[-1][0] + air, earlier[-1][1] - 0.03)
+        inside = [q for q in pauses if q[0] <= b <= q[1]]
+        later = [q for q in pauses if q[0] - reach <= b < q[0] and faint(b, q[0])]      # the pause starts just after the edge
+        if inside: b = max(min(b, inside[0][1] - air), inside[0][0] + 0.03)
+        elif later: b = min(later[0][0] + 0.03, later[0][1] - air)
+        out.append((a, b))
+    return out
+
+
+def cut_levels(src, spans, span=0.08):
+    """Level of the narration that stays, right before and right after every cut, in dB, and the level of its speech.
+
+    Returns (speech, rows) with one row (start, end, level before the start, level after the end) per cut.
+    """
+    lv, speech = levels(src)
+    return speech, [(a, b, mean_db(lv, a - span, a), mean_db(lv, b, b + span)) for a, b in spans]
+
+
+def cuts_in_speech(src, spans, margin=20.0):
+    """The edges of cuts at which the narration that stays is still speaking, as readable lines.
+
+    The speaker pauses at a clean edge, so the sound that stays next to it lies at least 20 dB
+    below the level of the speech.
+    """
+    speech, rows = cut_levels(src, spans)
+    out = []
+    for a, b, la, lb in rows:
+        for name, level in (("starts right after a word, with no pause", la), ("ends right at the next word, with no pause", lb)):
+            if level > speech - margin:
+                out.append(f"the cut from {int(a // 60):02d}:{a % 60:05.2f} to {int(b // 60):02d}:{b % 60:05.2f} {name} "
+                           f"({level:.0f} dB there, speech at {speech:.0f} dB)")
+    return out
 
 
 def run(cmd):
@@ -220,12 +313,23 @@ def assemble_video(src, pieces, out):
 
 
 def main():
+    if len(sys.argv) == 5 and sys.argv[1] == "check":
+        src = Path(need(sys.argv[2])); spans = load_drops(need(sys.argv[4]), load_words(need(sys.argv[3])), src)
+        faults = cuts_in_speech(src, spans)
+        for line in faults: print(line)
+        speech, rows = cut_levels(src, spans)
+        for a, b, la, lb in rows:
+            print(f"cut {int(a // 60):02d}:{a % 60:05.2f} to {int(b // 60):02d}:{b % 60:05.2f}  {la:5.0f} dB before, {lb:5.0f} dB after")
+        print(f"{len(spans)} cuts checked, {len(faults)} edges without a pause, speech at {speech:.0f} dB")
+        return
     if len(sys.argv) not in (5, 6) or sys.argv[1] not in CUES:
         raise SystemExit(__doc__)
     kind, src, words_path, out = sys.argv[1], Path(need(sys.argv[2])), need(sys.argv[3]), Path(sys.argv[4])
     out.parent.mkdir(parents=True, exist_ok=True)
     words = load_words(words_path)
-    drops = load_drops(need(sys.argv[5]), words) if len(sys.argv) == 6 else []
+    drops = load_drops(need(sys.argv[5]), words, src) if len(sys.argv) == 6 else []
+    for line in cuts_in_speech(src, drops):
+        print("warning,", line)
     pieces = plan(kind, words, duration(src), drops)
     (assemble_audio if kind == "audio" else assemble_video)(src, pieces, out)
     print(f"wrote {out} ({duration(out) / 60:.1f} min)")

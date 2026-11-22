@@ -1,0 +1,9 @@
+{
+  "title": "The archive from far away, then the whole map from above",
+  "captions": false,
+  "steps": [
+    {"view": "map", "move": 0, "hold": 0, "camera": {"d": 10}},
+    {"view": "map", "move": 10.3, "hold": 0, "camera": {"d": 8.4}},
+    {"view": "map", "move": 4.2, "hold": 4}
+  ]
+}

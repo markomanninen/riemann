@@ -1,0 +1,12 @@
+{
+  "title": "Four folders that are named after whole theories",
+  "captions": false,
+  "steps": [
+    {"view": "mountain", "move": 0, "hold": 0},
+    {"orbit": 22, "move": 6.2},
+    {"area": "Development.EtaleCohomology", "move": 2.2, "hold": 3.2, "maxDot": 10},
+    {"area": "Development.ResolutionOfSingularities", "move": 2.2, "hold": 3.0, "maxDot": 10},
+    {"area": "ReciprocityTheory.ClassFieldTheory", "move": 2.2, "hold": 1.8, "maxDot": 10},
+    {"area": "Development.AutomorphicArithmetic.ThetaCorrespondence", "move": 2.2, "hold": 5, "maxDot": 10}
+  ]
+}

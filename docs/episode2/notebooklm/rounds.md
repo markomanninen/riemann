@@ -196,3 +196,61 @@ What was checked on the final build.
 Listening to the insert and watching it in motion are still open.
 
 The joined audio and the round v5 video were assembled again with the mosaic. `build/episode2/hybrid_audio_edited.m4a` runs 44.4 minutes and `build/episode2/v5_video_edited.mp4` runs 12.4 minutes. The audio episode uses the sound of the same insert, so its listeners hear the same speed, voices and whooshes.
+
+## The animated video, 22 November 2026
+
+The explainer video got a second form. It keeps the narration of round v5 with its edit list and replaces every picture with scenes in the visual system of Part 1. The finished file is `build/episode2/Predicting_Primes_Part_2.mp4`, 12.7 minutes long, at 1280 by 720 pixels and 30 frames a second.
+
+- The video has 41 scenes in seven chapters. A scene starts at a phrase of the narration, and the parts of its picture appear at further phrases, so the pictures keep to the narrator after every cut.
+- Seven scenes fly over the landscape of the published code, drawn by the proof explorer of the `riemann-hypothesis` repository. Every file is a dot, every folder is a ring, and a dot stands higher, the longer the chain of files below it. The flights show the whole map, the largest and the smallest library, four folders that are named after theories, a folder with a generated name, the longest file and a ride down from the top file.
+- Several scenes are computed. The recap draws the count of primes and the waves of the zeros. The ceiling scene computes the weighted count of primes of the code, `Sz`, and its main term up to one million, and gets 12,238,306 and 12,238,295, which confirms the difference of about 11 that the script names. The grid of primes marks the primes that end in 7.
+- The main file is shown with its twelve lines as they are in the repository.
+- The two reaction inserts are the same as in the other form of the video.
+- The music and the effects come from Part 1 for now. `music_and_sfx.md` holds the prompts for four new music tracks and eight new effects, and the mix uses each new file as soon as it is in `sources/music/`.
+
+What was checked.
+
+- `video/episode2_audit.py` set every scene at its start, its middle and its end. It found no text outside the safe area, no overlapping texts and no near-empty moment.
+- Frames of the finished video were read as pictures at 27 moments, 16 of them just after a cue. Each of those frames shows the part of the picture that belongs to the words spoken at that moment, such as the fourth tick of the checklist after the fourth result.
+- A reader who saw only the on-screen texts and the words of the narration compared them scene by scene and recomputed the numbers. The reader confirmed the two values at one million, their difference, the 167 years and the weekday of 20 November 2026.
+- The reader's findings led to these changes on screen. The title says “The claimed proof”. The closing label of the news scene says “Read in full by no human”. The recap names the real part of a zero in words. The scene of the five theorems shows one more theorem about the zeta function and three about Dirichlet L-functions. The first claimed proof is described as covering Dirichlet L-functions as well. The values at one million carry the word “computed”.
+
+One fault of the narration came to light. The scripts said that four of the five theorems are about Dirichlet L-functions. The main file has two theorems about the zeta function and three about Dirichlet L-functions. Both scripts are corrected. The narration of the video and the hosts of the audio episode still say “the other four”, and the picture of the animated video shows the right split.
+
+Listening to the mix and watching the video in motion were still open when this was written. The next section has what the first viewing found.
+
+## Corrections after the first viewing, 22 November 2026
+
+Marko watched the animated video and reported eight faults. Each one is listed here with its cause, the correction and the check that now guards it.
+
+**A label stuck out of its chart.** The last tick label of the ceiling chart, 1,000,000, is centred on the right end of the axis, and the card ended closer than half the width of the label. The chart got more room on the right. `video/episode2_audit.py` now reports every text that crosses the border of a card. On its first run it found two more such texts, a kicker in the scene of the five theorems and a line in the engine scene, and both are corrected.
+
+**The voice had a strange cut at 9:05.** The edit list cut the gloss “that allows mathematicians to move a problem from one space into a simpler one” out of the middle of a sentence. The cut started right after the word “theory”, where the narrator makes no pause, so the word was clipped and the melody of the sentence stayed hanging. Two more cuts of the list were of the same kind, “which acts as a strict mathematical speed limit” and the single word “undeniably”. The list now cuts the whole sentence about theta lifts, from pause to pause, and leaves the other two glosses in. The engine scene shows the sentence “A theta lift is a construction from number theory.” on screen in place of the spoken one. `video/episode2_assemble.py` moves the edges of every cut into the pause next to them, because the word times of a transcript are off by up to a tenth of a second, and its mode `check` names every cut at which the speaker makes no pause. The list of the video went from six cuts with five such edges to four cuts with none. The build of the animated video stops on such an edge.
+
+**The landscape flickered when the camera moved.** In every tour clip roughly every third frame had lost part of its dots, so the towers lost colour in those frames. The cause is in the renderer of the proof explorer. It clears its buffers while writing to the depth buffer is switched off, so the depths of the previous frame stay. The browser clears them between two refreshes of the window, which hides the fault in the page. The recorder draws several frames between two refreshes, and in those frames dots fail the depth test against the old depths. `video/episode2_tours.py` now records with a copy of `mountain.js` that switches the depth writing on before the clear, as long as the explorer's own file lacks this. The explorer's session was told. The script measures every clip for frames that differ from the two frames before and the two after while those four agree. On an uncompressed test stretch that measure counts 27.3 % of the frames before the correction and none after it. The eight clips of the video measure between 0.0 % and 0.9 %, and the frames that remain show dots that pass close to the camera.
+
+**The dark background showed bands behind the clips.** A clip was faded out towards the text with a veil in the background colour of the scenes. The clip's own background is a slightly different dark colour, so the veil made a gradient of about ten levels over half the width of the picture, and the encoder turned it into steps. A clip is now laid over the flat background of the scenes, and only what it draws on its own background is shown. The mean level of the background of a chapter card, measured in sixteen columns across the width, ran from 20.4 to 24.9 in steps before and lies between 22.2 and 22.7 now. The picture is also encoded only once on its way to the finished file, where it was encoded three times before. The scene files are kept nearly free of loss (crf 10), the build encodes each part once (preset slow, crf 16, more bits for dark areas), and joining and mixing copy the picture. The tour clips are recorded at crf 10 in place of 18.
+
+**The text of the search scene mixed with the ride behind it.** The panel let 18 % of the ride through, and the folder names of the landscape stood next to the lecture text at full brightness. The panel is now solid, the ride shows at 40 % of its brightness and it is recorded without folder names. The same fault stood in other scenes in a milder form, so every scene with a clip was read as a picture. In the title, the news scene and the closing lines the landscape reached under the text, and the opening and closing tours now keep it in the right third of the frame, between 62 % and 99 % of the width, while the text ends at 57 %. The chapter cards move their still picture to the right. A tour scene takes the clip away in the lower left corner, where its caption stands, and every clip fades out fully below the chapter line.
+
+**The ride turned abruptly.** The explorer turns the rider towards the next file within two thirds of a hop. The tour file now sets `smooth` to 2.5 and a hop of 1.9 seconds over the first twelve files, and the rider faces along the rounded path, which a copy of `tour.js` adds for a smoothed ride. The sideways shift of the picture, measured per frame at a width of 320 pixels, fell from a mean of 5.2 to 0.9 pixels, and the frames with 8 pixels or more fell from 232 to 9.
+
+**A chapter card needs no camera move.** The six chapter cards last between three and nine seconds. Each one now shows one still frame of the landscape.
+
+**A speaker flashed before a page of text.** The cut of SciencePetr in the closing collage starts 0.38 seconds before his video changes from his face to the page of the New York Times, and it ends on a frame of his face. A cut can now name the part of its range whose picture is shown, and the first and last frames of that part are held over the rest. The cut shows the page from start to end, with a darker caption strip. A scan of every cut for a change of shot near its edges found one more, three frames of another speaker at the end of Tony Padilla's cut, and that cut holds its last frame of him.
+
+The audio episode had the same kind of cut in two places. The word “unequivocally” was cut out of the middle of a sentence and stays in now. A cut that started right after the interjection “Oh wow” now starts before it. Two cuts of the audio lists still start 12 and 16 dB below the level of the speech, where the check asks for 20. Both stand at the end of a sentence, one on a breath and one on the decaying end of a word.
+
+What was checked after the corrections.
+
+- The finished file `build/episode2/Predicting_Primes_Part_2.mp4` runs 12.7 minutes and has 127 MB.
+- `video/episode2_audit.py` found no text outside the safe area, no overlapping texts, no text across a card border and no near-empty moment in the 41 scenes.
+- The flicker measure, run on the finished file, counts 0.0 % of the frames in the title and news scenes, in the search scene and in the closing scenes, and 0.1 % in the four tours of chapter 4.
+- The background of a chapter card in the finished file lies between 22.0 and 22.5 in all sixteen columns. The right half of the card changes by at most 0.007 levels from frame to frame, so the landscape stands still.
+- The cut narration was transcribed again. Around each of the four cuts the transcript has the words that stay, in order and whole, and the level at each join lies 45 dB or more below the speech. The join after “a chain of theta lifts” leaves a pause of 0.9 seconds.
+- Frames of the finished file were read as pictures at the ceiling chart, the engine scene, the search scene, a chapter card and the start of SciencePetr's cut. The tick label lies inside its card, the search panel is solid over a faint ride without names, the card shows a still landscape on a flat background, and the cut opens on the page of text.
+- The first form of the video, `build/episode2/v5_video_edited.mp4`, was assembled again with the corrected list and runs 12.4 minutes.
+- The audio episode was joined again with its corrected lists, transcribed and assembled, and runs 44.4 minutes. Its transcript has “unequivocally” back in its sentence and goes from “gives up” straight to “Beyond searching for text”.
+
+Nobody has listened to the result or watched it in motion since the corrections.
+
