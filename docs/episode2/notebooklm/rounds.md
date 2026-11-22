@@ -243,12 +243,12 @@ The audio episode had the same kind of cut in two places. The word “unequivoca
 
 What was checked after the corrections.
 
-- The finished file `build/episode2/Predicting_Primes_Part_2.mp4` runs 12.7 minutes and has 127 MB.
+- The finished file `build/episode2/Predicting_Primes_Part_2.mp4` runs 12.7 minutes and has 113 MB.
 - `video/episode2_audit.py` found no text outside the safe area, no overlapping texts, no text across a card border and no near-empty moment in the 41 scenes.
-- The flicker measure, run on the finished file, counts 0.0 % of the frames in the title and news scenes, in the search scene and in the closing scenes, and 0.1 % in the four tours of chapter 4.
-- The background of a chapter card in the finished file lies between 22.0 and 22.5 in all sixteen columns. The right half of the card changes by at most 0.007 levels from frame to frame, so the landscape stands still.
+- The flicker measure, run on the finished file, counts 0.0 % of the frames in the title and news scenes, in the four tours of chapter 4, in the search scene and in the closing scenes.
+- The background of a chapter card in the finished file lies between 22.0 and 22.5 in all sixteen columns. The right half of the card changes by at most 0.009 levels from frame to frame, so the landscape stands still.
 - The cut narration was transcribed again. Around each of the four cuts the transcript has the words that stay, in order and whole, and the level at each join lies 45 dB or more below the speech. The join after “a chain of theta lifts” leaves a pause of 0.9 seconds.
-- Frames of the finished file were read as pictures at the ceiling chart, the engine scene, the search scene, a chapter card and the start of SciencePetr's cut. The tick label lies inside its card, the search panel is solid over a faint ride without names, the card shows a still landscape on a flat background, and the cut opens on the page of text.
+- Frames of the finished file were read as pictures at the ceiling chart, the engine scene, the search scene, a chapter card, the title, the news scene, a tour, the closing lines, the credits and the start of SciencePetr's cut. The tick label lies inside its card, the search panel is solid over a faint ride without names, the card shows a still landscape on a flat background, the landscape stands clear of the text in the title, the news scene and the closing lines, and the cut opens on the page of text.
 - The first form of the video, `build/episode2/v5_video_edited.mp4`, was assembled again with the corrected list and runs 12.4 minutes.
 - The audio episode was joined again with its corrected lists, transcribed and assembled, and runs 44.4 minutes. Its transcript has “unequivocally” back in its sentence and goes from “gives up” straight to “Beyond searching for text”.
 
