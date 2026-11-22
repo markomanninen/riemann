@@ -167,7 +167,7 @@ def cues(name, at, length, kw):
     elif name == "X_score":
         for t in at[:4]: A("tick", t)
         A("chime", at[4]); A("bell", at[5], -2)
-    elif name == "X_big" and at:
+    elif name in ("X_big", "X_finale") and at:
         A("bell", at[-1], -3)
     return ev
 
@@ -226,7 +226,7 @@ def mix():
         return out[:length]
 
     chapter = {kw["num"]: final(i) for i, (_, _, fn, kw, _) in enumerate(sched) if fn.__name__ == "X_chapter"}
-    close = final(len(sched) - 2)
+    close = final(len(sched) - 1)  # the last scene holds the closing lines and the credits
     a_end = ins[0]["start"] + ins[0]["length"]; c_start = ins[1]["start"]; c_end = c_start + ins[1]["length"]
     order = [(0.0, ins[0]["start"], "4"), (a_end, chapter[3], "1"), (chapter[3], chapter[4], "2"), (chapter[4], chapter[5], "5"),
              (chapter[5], chapter[6], "6"), (chapter[6], chapter[7], "7"), (chapter[7], c_start, "4"), (c_end, close, "4"), (close, total, "3")]

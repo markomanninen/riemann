@@ -1,12 +1,12 @@
 {
- "title": "Closing view, pulling back from the whole proof, with the landscape in the right third of the frame",
+ "title": "Closing view. The landscape grows from the right of the frame until it fills the screen, and then turns slowly behind the credits",
  "captions": false,
  "labels": false,
  "steps": [
   {
    "view": "mountain",
    "move": 0,
-   "hold": 0.5,
+   "hold": 0.3,
    "camera": {
     "tx": -1.239,
     "ty": -0.764,
@@ -16,13 +16,24 @@
   },
   {
    "view": "mountain",
-   "move": 28,
+   "move": 10.4,
+   "hold": 0,
+   "camera": {
+    "tx": 0,
+    "ty": 0,
+    "d": 1.7,
+    "az": -1.02
+   }
+  },
+  {
+   "view": "mountain",
+   "move": 18.0,
    "hold": 1,
    "camera": {
-    "tx": -1.913,
-    "ty": -0.109,
-    "d": 6.2,
-    "az": -1.25
+    "tx": 0,
+    "ty": 0,
+    "d": 1.4,
+    "az": -1.32
    }
   }
  ]

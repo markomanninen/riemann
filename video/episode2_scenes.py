@@ -29,13 +29,14 @@ def canvas2(fig, chapter=0, grain=True):
     ax.add_patch(Rectangle((0, 0), 16, 9, color=BG, zorder=-10))
     if grain:
         ax.imshow(GRAIN, extent=(0, 16, 0, 9), cmap="gray", alpha=0.035, zorder=-9, aspect="auto", interpolation="bilinear")
+    ax.chapter_line = []  # the artists of the chapter line, for a scene that fades them
     if chapter:
-        ax.text(0.8, 8.42, spaced(f"Chapter {chapter} · {CHAPTERS[chapter - 1]}"), fontsize=10.5, color=MUTED, weight="semibold",
-                va="center", zorder=30)
+        ax.chapter_line.append(ax.text(0.8, 8.42, spaced(f"Chapter {chapter} · {CHAPTERS[chapter - 1]}"), fontsize=10.5, color=MUTED,
+                                       weight="semibold", va="center", zorder=30))
         n = len(CHAPTERS); x0 = 15.22 - (n - 1) * 0.52 - 0.42
         for k in range(n):
-            ax.add_patch(FancyBboxPatch((x0 + k * 0.52, 8.39), 0.42, 0.05, boxstyle="round,pad=0,rounding_size=0.025",
-                                        fc=ORANGE if k + 1 == chapter else "#3a424d", ec="none", zorder=30))
+            ax.chapter_line.append(ax.add_patch(FancyBboxPatch((x0 + k * 0.52, 8.39), 0.42, 0.05, boxstyle="round,pad=0,rounding_size=0.025",
+                                                               fc=ORANGE if k + 1 == chapter else "#3a424d", ec="none", zorder=30)))
     return ax
 
 
@@ -93,7 +94,7 @@ def veil(left=0.0, bottom=0.0, dim=0.0, top=0.95, corner=0.0):
     return m.astype(np.float32)[..., None]
 
 
-def backdrop(ax, clip, start=0.0, left=0.0, bottom=0.0, dim=0.0, still=False, corner=0.0, shift=0.0):
+def backdrop(ax, clip, start=0.0, left=0.0, bottom=0.0, dim=0.0, still=False, corner=0.0, shift=0.0, later=None):
     """Put a tour clip behind the scene. Returns a function that shows the frame of the moment t.
 
     Only what the clip draws on its own background is laid over the background of the scenes: the
@@ -101,12 +102,15 @@ def backdrop(ax, clip, start=0.0, left=0.0, bottom=0.0, dim=0.0, still=False, co
     so a fade of the clip leaves no gradient between two dark colours, which a video encoder would
     turn into visible bands. With still=True the scene shows the one frame at the moment start,
     which suits a scene of a few seconds. shift moves the clip's picture to the right by that many
-    units of the canvas, away from text on the left.
+    units of the canvas, away from text on the left. later is (moment, seconds, options). From that
+    moment of the scene the veil changes, within that many seconds, into the veil that veil() makes
+    from the options.
     """
     src = Clip(need(TOURS / f"{clip}.mp4"), start); m = veil(left, bottom, dim, corner=corner)
+    m2 = veil(**later[2]) if later else None
     ground = np.array(mpl.colors.to_rgb(BG), np.float32) * 255; own = [None]; px = int(round(shift / 16 * PX[0]))
 
-    def picture(i):
+    def picture(i, share=0.0):
         f = src.frame(i).astype(np.float32)
         if own[0] is None:  # the clip's own background, read from the border of the first frame shown
             own[0] = np.median(np.concatenate([f[:4].reshape(-1, 3), f[-4:].reshape(-1, 3)]), axis=0)
@@ -114,15 +118,15 @@ def backdrop(ax, clip, start=0.0, left=0.0, bottom=0.0, dim=0.0, still=False, co
         d = np.sign(d) * np.maximum(np.abs(d) - 1.5, 0)  # the encoder's noise around the background counts as background
         if px:
             d = np.roll(d, px, axis=1); d[:, :px] = 0
-        return np.clip(ground + m * d, 0, 255).astype(np.uint8)
+        return np.clip(ground + (m + (m2 - m) * share if share else m) * d, 0, 255).astype(np.uint8)
 
-    im = ax.imshow(picture(0), extent=(0, 16, 0, 9), zorder=-8, aspect="auto", interpolation="none")
+    im = ax.imshow(picture(0), extent=(0, 16, 0, 9), zorder=-8, aspect="auto", interpolation="none", gid="backdrop")
     ax.imshow(GRAIN, extent=(0, 16, 0, 9), cmap="gray", alpha=0.035, zorder=-7.8, aspect="auto", interpolation="bilinear")
     ax.set_xlim(0, 16); ax.set_ylim(0, 9)
     if still:
         src.close()
         return lambda t: None
-    return lambda t: im.set_data(picture(int(round(max(t, 0) * FPS2))))
+    return lambda t: im.set_data(picture(int(round(max(t, 0) * FPS2)), ramp(t, later[0], later[1]) if later else 0.0))
 
 
 def tick(ax, x, y, s=0.16, color=GREEN, lw=3.2):
@@ -200,14 +204,13 @@ def X_news(fig, T, at, clip="open", start=0.0):
     return up
 
 
-def X_big(fig, T, chapter, lines, at=None, sizes=None, colors=None, kick=None, clip=None, start=0.0, y0=5.3, dy=1.5):
-    """A few large lines, one after another. With a clip the lines stand over the landscape."""
-    ax = canvas2(fig, chapter, grain=clip is None); frame = backdrop(ax, clip, start, left=0.97, dim=0.2) if clip else (lambda t: None)
+def X_big(fig, T, chapter, lines, at=None, sizes=None, colors=None, kick=None, y0=5.3, dy=1.5):
+    """A few large lines, one after another."""
+    ax = canvas2(fig, chapter)
     at = at or [0.3 + 1.6 * i for i in range(len(lines))]; sizes = sizes or [40] * len(lines); colors = colors or [INK] * len(lines)
     kk = kicker(ax, 0.8, y0 + 1.25, kick, ORANGE) if kick else None
     arts = [ax.text(0.8, y0 - i * dy, s, fontsize=sizes[i], color=colors[i], family=HEAD, va="center", linespacing=1.1) for i, s in enumerate(lines)]
     def up(t):
-        frame(t)
         if kk: kk.set_alpha(ramp(t, 0.2))
         for a, t0 in zip(arts, at): a.set_alpha(ramp(t, t0, 0.6))
     return up
@@ -336,7 +339,12 @@ def X_numbers(fig, T, at):
 
 
 def X_five(fig, T, at):
-    """The five theorems. at: first, Mathlib, other four, class of primes, machine-checked."""
+    """The five theorems. at: first, Mathlib, other four, class of primes, machine-checked.
+
+    The narrator says that the other four theorems are about Dirichlet L-functions. The main file
+    has one more about the zeta function and three about Dirichlet L-functions, so the picture
+    shows that split and a note names the difference.
+    """
     ax = canvas2(fig, 3); head(ax, "The claimed proof says it proves five theorems")
     card(ax, 0.8, 0.7, 7.6, 5.75)
     r1 = [ax.add_patch(FancyBboxPatch((1.2, 4.75), 6.8, 1.35, boxstyle="round,pad=0,rounding_size=0.14", fc=SOFT, ec=BLUE, lw=1.4)),
@@ -349,6 +357,7 @@ def X_five(fig, T, at):
                  ax.text(x + 0.79, 3.78, str(i + 2), fontsize=26, color=c, family=HEAD, ha="center", va="center"),
                  ax.text(x + 0.79, 3.22, "zeta function" if i == 0 else "L-functions", fontsize=9.5, color=MUTED, ha="center", va="center")]
     r2 = ax.text(1.2, 2.3, "One more writes the hypothesis out for the zeta function.\nThree say the same kind of thing about Dirichlet L-functions.", fontsize=12.5, color=INK, va="center", linespacing=1.45)
+    note = ax.text(1.2, 4.52, "The narrator says four here. The code has one and three.", fontsize=11.5, color=ORANGE, weight="semibold", va="center")
     done = chip(ax, 1.2, 0.95, 3.6, 0.72, "machine-checked", ec=GREEN, size=15.5, color=GREEN, alpha=0)
     card(ax, 8.8, 0.7, 6.4, 5.75); kk = kicker(ax, 9.2, 5.95, "A Dirichlet L-function counts primes in one class", PURPLE)
     P = set(primes_upto(100)); cells = {}
@@ -359,7 +368,7 @@ def X_five(fig, T, at):
     cap = ax.text(9.2, 1.05, "for example, the primes whose last digit is 7", fontsize=13.5, color=INK, va="center")
     seven = [n for n in sorted(P) if n % 10 == 7]
     def up(t):
-        show(r1, ramp(t, at[0])); r1b.set_alpha(ramp(t, at[1])); show(rest, ramp(t, at[2])); r2.set_alpha(ramp(t, at[2] + 0.4)); kk.set_alpha(ramp(t, at[2] + 1.5))
+        show(r1, ramp(t, at[0])); r1b.set_alpha(ramp(t, at[1])); show(rest, ramp(t, at[2])); r2.set_alpha(ramp(t, at[2] + 0.4)); note.set_alpha(ramp(t, at[2] + 0.4)); kk.set_alpha(ramp(t, at[2] + 1.5))
         for n, (r, lab) in cells.items():
             show([r, lab], ramp(t, at[2] + 1.5))
             on = n in seven and t > at[3] + seven.index(n) * 0.25
@@ -438,13 +447,16 @@ def X_mainfile(fig, T, at):
     return up
 
 
-RIDE_DIM = 0.6  # how much of the ride is taken away behind the search panel, so the panel's text leads
+RIDE_DIM = 0.6  # how much of the ride is taken away in the search scene, so the panel's text leads
+RIDE_START = 19.8  # the second of the ride clip at which the search scene begins. From there the rider turns slowly through a tower of files.
+PANEL_SHOWS = 0.18  # the share of the picture behind the search panel that shows through the panel
 
 
-def X_search(fig, T, at, clip="repo-ride", start=0.0):
+def X_search(fig, T, at, clip="repo-ride", start=RIDE_START):
     """What the checkers searched and read. at: sorry, its count, axioms, by hand, whole numbers, confirmed."""
-    ax = canvas2(fig, 4, grain=False); frame = backdrop(ax, clip, start, left=0.99, dim=RIDE_DIM)
-    ax.add_patch(FancyBboxPatch((0.6, 0.6), 7.7, 6.9, boxstyle="round,pad=0,rounding_size=0.18", fc=CARD, ec=FAINT, lw=1.2, zorder=-6))
+    ax = canvas2(fig, 4, grain=False); frame = backdrop(ax, clip, start, dim=RIDE_DIM)
+    ax.add_patch(FancyBboxPatch((0.6, 0.6), 7.7, 6.9, boxstyle="round,pad=0,rounding_size=0.18", fc=(*mpl.colors.to_rgb(CARD), 1 - PANEL_SHOWS),
+                                ec=FAINT, lw=1.2, zorder=-6))
     kk = ax.text(1.0, 7.03, "The people who checked the code\nsearched every file as text.", fontsize=12.5, color=ORANGE, weight="semibold", va="center", linespacing=1.3)
     def row(y, word, what):
         return [ax.text(1.0, y, word, fontsize=24, color=INK, family=MONO, va="center"), ax.text(1.0, y - 0.55, what, fontsize=12.5, color=MUTED, va="center")]
@@ -741,25 +753,37 @@ def X_score(fig, T, at):
     return up
 
 
-def X_credits(fig, T, clip="close", start=10.0):
-    ax = canvas2(fig, 0, grain=False); frame = backdrop(ax, clip, start, left=0.99, dim=0.88)
-    ax.text(0.8, 7.7, "Predicting Primes · Part 2", fontsize=38, color=INK, family=HEAD, va="center")
-    def block(x, y, k, lines, t0):
+CREDITS_DIM = 0.8  # how much of the landscape is taken away behind the credits
+
+
+def X_finale(fig, T, lines, at, credits, clip="close"):
+    """The two closing lines and the credits, as one shot over the landscape.
+
+    The landscape grows behind the closing lines until it fills the screen. The narration ends at
+    the moment credits. There the lines and the chapter line leave, the landscape fades until a
+    fifth of it is left, and the credits appear over it. at: the first line, the second line.
+    """
+    ax = canvas2(fig, 7, grain=False); frame = backdrop(ax, clip, 0.0, left=0.97, dim=0.2, later=(credits, 2.0, dict(dim=CREDITS_DIM)))
+    big = [ax.text(0.8, 5.6 - i * 2.3, s_, fontsize=40, color=c, family=HEAD, va="center", linespacing=1.1) for i, (s_, c) in enumerate(zip(lines, (INK, ORANGE)))]
+    title = ax.text(0.8, 7.7, "Predicting Primes · Part 2", fontsize=38, color=INK, family=HEAD, va="center")
+    def block(x, y, k, rows, t0):
         g = [kicker(ax, x, y, k, ORANGE)]
-        for i, (s_, c, w_) in enumerate(lines): g.append(ax.text(x, y - 0.48 - i * 0.4, s_, fontsize=12.5, color=c, weight=w_, va="center"))
+        for i, (s_, c, w_) in enumerate(rows): g.append(ax.text(x, y - 0.48 - i * 0.4, s_, fontsize=12.5, color=c, weight=w_, va="center"))
         return g, t0
-    n, m = "normal", "semibold"
-    B = [block(0.8, 6.6, "The claimed proof", [("Levent Alpöge, “remark”, and the Lean code", INK, m), ("published on 20 November 2026", MUTED, n),
-                                                 ("Numbers of the code were counted from its files", MUTED, n), ("or come from the notes of the people who check it.", MUTED, n)], 0.5),
-         block(8.4, 6.6, "Reaction excerpts", [("YouTube videos of 20 and 21 November 2026", INK, m), ("World Science Festival, Numberphile, Dwarkesh Clips", MUTED, n),
-                                                 ("and twelve further channels, named on screen", MUTED, n), ("Used for commentary and education.", MUTED, n), ("All rights remain with their makers.", MUTED, n)], 2.0),
-         block(0.8, 4.1, "The landscape of the proof", [("Each dot is one file of the published code,", MUTED, n), ("raised by the longest chain of imports below it.", MUTED, n),
-                                                          ("Drawn from the import lines of the files.", MUTED, n)], 3.5),
-         block(8.4, 3.7, "Narration", [("AI-generated voice (NotebookLM), from an original script", MUTED, n)], 5.0),
-         block(8.4, 2.5, "Status", [("A claimed proof. The last machine checks were still", MUTED, n), ("under way on 21 November 2026.", MUTED, n)], 6.0)]
+    n, m, soft = "normal", "semibold", "#C9CED6"  # the small lines are lighter than in other scenes, because they stand over the landscape
+    B = [block(0.8, 6.6, "The claimed proof", [("Levent Alpöge, “remark”, and the Lean code", INK, m), ("published on 20 November 2026", soft, n),
+                                                 ("Numbers of the code were counted from its files", soft, n), ("or come from the notes of the people who check it.", soft, n)], 1.4),
+         block(8.4, 6.6, "Reaction excerpts", [("YouTube videos of 20 and 21 November 2026", INK, m), ("World Science Festival, Numberphile, Dwarkesh Clips", soft, n),
+                                                 ("and twelve further channels, named on screen", soft, n), ("Used for commentary and education.", soft, n), ("All rights remain with their makers.", soft, n)], 2.9),
+         block(0.8, 4.1, "The landscape of the proof", [("Each dot is one file of the published code,", soft, n), ("raised by the longest chain of imports below it.", soft, n),
+                                                          ("Drawn from the import lines of the files.", soft, n)], 4.4),
+         block(8.4, 3.7, "Narration", [("AI-generated voice (NotebookLM), from an original script", soft, n)], 5.9),
+         block(8.4, 2.5, "Status", [("A claimed proof. The last machine checks were still", soft, n), ("under way on 21 November 2026.", soft, n)], 6.9)]
     c = ax.text(0.8, 0.9, "© 2026 Marko T. Manninen", fontsize=15, color=INK, weight="semibold", va="center")
     def up(t):
-        frame(t)
-        for g, t0 in B: show(g, ramp(t, t0))
-        c.set_alpha(ramp(t, 7.5))
+        frame(t); stay = 1 - ramp(t, credits, 0.7); show(ax.chapter_line, stay)
+        for a_, t0 in zip(big, at): a_.set_alpha(ramp(t, t0, 0.6) * stay)
+        title.set_alpha(ramp(t, credits + 0.9, 0.7))
+        for g, t0 in B: show(g, ramp(t, credits + t0))
+        c.set_alpha(ramp(t, credits + 8.4))
     return up

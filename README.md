@@ -83,7 +83,7 @@ The explainer video exists in two forms. The first keeps the pictures that Noteb
 | `video/episode2_render.py` | The schedule of the animated video, written as phrases of the narration, and the renderer |
 | `video/episode2_tours.py` | Records the camera tours of the code landscape from the tour files in `docs/episode2/tours/` and measures the clips for flicker |
 | `video/episode2_build.py` | Joins scenes, narration and inserts and mixes music and effects into the finished video |
-| `video/episode2_audit.py` | Checks the scenes for text outside the safe area, for overlapping texts, for texts that cross the border of a card and for near-empty frames |
+| `video/episode2_audit.py` | Checks the scenes for text outside the safe area, for overlapping texts, for texts that cross the border of a card, for near-empty frames and for texts that stand out too little from a tour clip behind them |
 | `docs/episode2/music_and_sfx.md` | Prompts for the music (Suno) and the sound effects (ElevenLabs) of the animated video, and where the files go |
 | `scripts/episode2_run.sh` | One full round, from upload through generation, download, Whisper transcription and check to assembly |
 | `scripts/episode2_check.py` | Checks a transcript against the facts and cue lines of the script |
@@ -103,7 +103,7 @@ python3 video/episode2_tours.py            # tour clips into sources/episode2/to
 python3 video/episode2_timeline.py         # the cuts of the edit list, and whether each one lies in a pause
 python3 video/episode2_render.py list      # the schedule, scene by scene
 python3 video/episode2_render.py render all 6   # all scenes with six processes
-python3 video/episode2_audit.py            # text placement, overlaps, card borders and empty frames
+python3 video/episode2_audit.py            # text placement, overlaps, card borders, empty frames and contrast over clips
 python3 video/episode2_build.py            # build/episode2/Predicting_Primes_Part_2.mp4
 ```
 

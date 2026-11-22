@@ -150,10 +150,9 @@ def schedule():
     add("lets look at the scoreboard", X_score,
         at=A("in 1859 the zeros were somewhere", "in 1896 the line", S("the strip was narrowed") - 1.7, "and on 20 november 2026", S("machine checked", after=645.0),
              "and it is still being digested"))
-    add("for 167 years", X_big, chapter=7, clip="close", lines=["For 167 years the hard part\nwas finding a proof.", "Now the hard part\nmay be reading one."],
-        colors=[INK, ORANGE], y0=5.6, dy=2.3, at=A("for 167 years", "now the hard part may be reading one"))
-    closing = tl.length - rows[-1][0]
-    rows.append((tl.length, X_credits, dict(start=closing)))
+    add("for 167 years", X_finale, lines=["For 167 years the hard part\nwas finding a proof.", "Now the hard part\nmay be reading one."],
+        at=A("for 167 years", "now the hard part may be reading one"))
+    rows[-1][2]["credits"] = tl.length - rows[-1][0]  # the narration ends there, and the credits follow within the same scene
 
     out = []
     for i, (e0, fn, kw) in enumerate(rows):

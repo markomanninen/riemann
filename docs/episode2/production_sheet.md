@@ -118,24 +118,25 @@ One clip of 3 seconds.
 
 ## The animated video
 
-The animated video keeps the narration of the NotebookLM video and replaces every picture. Its scenes use the theme of Part 1, and seven of them show camera tours over the landscape of the published code.
+The animated video keeps the narration of the NotebookLM video and replaces every picture. Its scenes use the theme of Part 1, and eight of them show camera tours over the landscape of the published code.
 
 1. Record the tours with `python3 video/episode2_tours.py`. The tour files are in `docs/episode2/tours/`, and the proof explorer of the `riemann-hypothesis` repository draws them. Its file `ANIMATIONS.md` describes the tour format. The script measures every recorded clip for flicker, and `python3 video/episode2_tours.py check` repeats the measurement.
 2. Print the schedule with `python3 video/episode2_render.py list`. A scene starts at a phrase of the narration, and the parts of its picture appear at further phrases. `video/episode2_timeline.py` finds the phrases in the Whisper transcript and applies the edit list, so the pictures follow the narrator after a cut as well.
 3. Check the cuts of the edit list with `python3 video/episode2_timeline.py`. It names every cut at which the narrator makes no pause. The build stops on such a cut.
 4. Render the scenes with `python3 video/episode2_render.py render all 6`, and look at single scenes with the `still` mode first.
-5. Run `python3 video/episode2_audit.py`. It reports text outside the safe area, overlapping texts, texts that cross the border of a card and near-empty frames.
+5. Run `python3 video/episode2_audit.py`. It reports text outside the safe area, overlapping texts, texts that cross the border of a card and near-empty frames. In a scene with a tour clip it also reports a text whose colour stands out too little from the picture behind it.
 6. Build the video with `python3 video/episode2_build.py`. The script joins the scenes with the narration, places the two inserts at their cue lines and mixes the music and the effects.
-7. Read the on-screen texts next to the narration before using a build. The narration has one known fault that the pictures correct. It says that four of the five theorems are about Dirichlet L-functions, and the main file shows one more theorem about the zeta function and three about Dirichlet L-functions.
+7. Read the on-screen texts next to the narration before using a build. The narration has one known fault that the pictures correct. It says that four of the five theorems are about Dirichlet L-functions, and the main file shows one more theorem about the zeta function and three about Dirichlet L-functions. The audio stays as it is. The scene of the five theorems shows the split of the main file and carries the note “The narrator says four here. The code has one and three.”
 
 These rules hold for the pictures and the sound of the animated video:
 
 - A cut of the narration runs from one pause of the narrator to the next. A cut inside a sentence clips a word and leaves the melody of the sentence hanging, so a gloss inside a sentence stays in, or its whole sentence goes.
 - A tour clip is laid over the flat background of the scenes. Only what the clip draws shows, namely the dots, the rings and the names, so a fade of the clip makes no gradient between two dark colours. An encoder turns such a gradient into visible bands.
 - A scene of a few seconds, such as a chapter card, shows one still frame of the landscape.
-- Text stands on the flat background. The opening and closing tours keep the landscape in the right third of the frame, a chapter card moves its still picture to the right, a tour scene takes the clip away under its caption, and every clip fades out below the chapter line.
-- A clip behind lecture text is faint and the text stands on a solid panel. The ride behind the search scene shows at 40 % of its brightness and carries no folder names.
-- The ride turns slowly. Its tour file sets `smooth`, and the rider faces along the rounded path.
+- Text stands on the flat background, or over a part of a clip that is faint enough for the text to lead. The opening tour keeps the landscape in the right third of the frame, a chapter card moves its still picture to the right, a tour scene takes the clip away under its caption, and every clip fades out below the chapter line.
+- The last scene is one shot. Behind the two closing lines the landscape grows from the right third of the frame until it fills the screen, and it fades towards the left, where the lines stand. When the narration ends the lines leave, a fifth of the landscape's brightness stays, and the credits appear over it while the camera keeps turning slowly.
+- A clip behind lecture text is faint, and the text stands on a panel that lets a little of the clip through. The ride behind the search scene shows at 40 % of its brightness, the panel lets 22 % of that through, and the ride carries no folder names.
+- The ride moves steadily and turns slowly. The longest chain of imports has 199 files, and a ride over all of it stands nearly still in some stretches and swings round in others. The scene shows the stretch from about the 108th to the 120th file, at half the height of the landscape, where the rider passes through a tower of files. Its tour file sets `smooth` to 6 and `ahead` to 2.5, so the rider faces along the rounded path, from two and a half hops behind to two and a half hops in front.
 - The picture is encoded once. The scene files are kept nearly free of loss, the build encodes each part once with more bits for dark areas, and joining and mixing copy the picture.
 
 The music and the effects are listed in `music_and_sfx.md`. A sound that is still missing is replaced by a sound of Part 1.

@@ -23,7 +23,10 @@ recording the script measures every clip for such flicker and names a clip that 
 On a ride the explorer turns the rider towards the next file within two thirds of a hop, which
 looks abrupt. Its field smooth rounds the path of a ride but leaves that turn as it is. The link
 folder therefore holds a copy of tour.js in which a ride with smooth faces along its rounded path,
-so a turn spreads over several hops. The copy is used while the explorer's own file lacks this.
+so a turn spreads over several hops. In that copy the field ahead of a ride step gives the number
+of hops behind and in front of the rider between which the direction is measured. It is half a hop
+when the field is missing, and a larger value turns the rider more slowly. The copy is used while
+the explorer's own file lacks this.
 """
 import os
 import re
@@ -45,7 +48,9 @@ CLEAR = "gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)"
 RIDE_POSE = "  const pose = tau => {\n"
 RIDE_WAY = "const way = facing(u),"
 RIDE_HEADING = ("  // With smooth on a ride the rider faces along the smoothed path, so a turn spreads over several hops.\n"
-                "  const heading = u => { const a = target(u - 0.5), b = target(u + 0.5); return Math.atan2(b[1] - a[1], b[0] - a[0]); };\n")
+                "  // The direction is measured from `ahead` hops behind the rider to `ahead` hops in front.\n"
+                "  const ahead = step.ahead === undefined ? 0.5 : step.ahead;\n"
+                "  const heading = u => { const a = target(u - ahead), b = target(u + ahead); return Math.atan2(b[1] - a[1], b[0] - a[0]); };\n")
 
 
 def mirror():
@@ -65,14 +70,14 @@ def mirror():
         print("recording with a copy of mountain.js that clears the depth buffer for every frame")
     # a ride with the field smooth faces along its smoothed path, see the note at the top
     link = MIRROR / "tour.js"; code = link.read_text(encoding="utf-8")
-    if "heading(u)" in code:
-        pass  # the explorer's own file already turns the rider along the smoothed path
+    if "step.ahead" in code:
+        pass  # the explorer's own file already turns the rider along the smoothed path and reads the field ahead
     elif code.count(RIDE_POSE) == 1 and code.count(RIDE_WAY) == 1:
         code = code.replace(RIDE_POSE, RIDE_HEADING + RIDE_POSE).replace(RIDE_WAY, "const way = reach > 0 ? heading(u) : facing(u),")
         link.unlink(); link.write_text(code, encoding="utf-8")
         print("recording with a copy of tour.js in which a smoothed ride faces along its smoothed path")
     else:
-        print("tour.js computes the ride in another way than expected, so it is used as it is")
+        print("tour.js computes the ride in another way than expected, so it is used as it is, and the field ahead of a ride step has no effect")
     link = MIRROR / "tours"
     if link.is_symlink() or link.exists():
         link.unlink()
