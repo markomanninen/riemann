@@ -656,14 +656,24 @@ def X_ceiling(fig, T, at):
 
 
 def X_lattice(fig, T, at):
-    """The geometry. at: lattices, the pieces, the prime pieces, the cap."""
+    """The geometry. at: lattices, the pieces, the prime pieces, the cap.
+
+    The left card shows what the two words of the narrator mean. A lattice grows from one point
+    as two steps are repeated, which is what makes a grid regular. When the narrator comes to
+    the shape of a lattice, the cell between the two steps is filled and the steps are skewed,
+    so the cell changes its shape while the grid stays regular.
+    """
     ax = canvas2(fig, 6); kk = kicker(ax, 0.8, 7.6, "According to the reader's map · an unofficial guide that nobody has confirmed yet", ORANGE)
     h = txt(ax, 0.8, 6.95, "The geometry", 30, weight="bold")
     card(ax, 0.8, 0.7, 5.6, 5.55); ij = np.array([(i, j) for i in range(-9, 10) for j in range(-9, 10)], float)
-    pts = ax.scatter([], [], s=26, color=BLUE, zorder=3); cx, cy, half = 3.6, 3.5, 2.05
-    b1, = ax.plot([], [], color=ORANGE, lw=2.4, zorder=4); b2, = ax.plot([], [], color=ORANGE, lw=2.4, zorder=4)
-    lab = ax.text(1.15, 1.0, "a lattice, a regular grid of points", fontsize=12.5, color=MUTED, va="center")
-    lab2 = ax.text(1.15, 5.95, "shown in two dimensions, used in many", fontsize=11, color=MUTED, va="center")
+    cx, cy, half = 3.6, 3.5, 2.05; reach = np.abs(ij).sum(axis=1)  # the number of steps from the middle point to each point
+    pts = ax.scatter(np.full(len(ij), cx), np.full(len(ij), cy), s=26, color=BLUE, edgecolors="none", zorder=3); blue = np.array(mpl.colors.to_rgba(BLUE))
+    home = ax.scatter([cx], [cy], s=46, color=INK, zorder=5)
+    cell = ax.add_patch(mpl.patches.Polygon([[cx, cy]] * 4, closed=True, fc=PURPLE, ec=PURPLE, lw=1.2, alpha=0, zorder=2))
+    b1 = arrow(ax, (cx, cy), (cx, cy), color=ORANGE, lw=2.4); b2 = arrow(ax, (cx, cy), (cx, cy), color=ORANGE, lw=2.4); b1.set_zorder(4); b2.set_zorder(4)
+    lab = ax.text(1.15, 1.0, "a lattice, shown in two of many dimensions", fontsize=12.5, color=MUTED, va="center")
+    lab2 = ax.text(1.15, 5.95, "two steps, repeated, reach every point", fontsize=11, color=ORANGE, va="center")
+    lab3 = ax.text(1.15, 5.95, "the cell between the steps shows its shape", fontsize=11, color=PURPLE, va="center")
     kk2 = kicker(ax, 7.0, 6.0, "The size of a lattice is a sum of pieces")
     primes = [2, 3, 5, 7, 11, 13, 17]; ws = [1.25, 1.0, 0.82, 0.7, 0.55, 0.5, 0.45]; xs_ = 7.0; seg = []
     for q, w_ in zip(primes, ws):
@@ -677,11 +687,18 @@ def X_lattice(fig, T, at):
     cap = [ax.plot([end + 0.25, end + 0.25], [4.3, 5.6], color=RED, lw=3)[0], ax.text(end + 0.25, 5.85, "cap", fontsize=12.5, color=RED, weight="bold", ha="center", va="center")]
     P3 = panel(ax, 7.0, 1.85, RED, "The slope inequality", "puts a cap on the total.", 16, 13.5)
     def up(t):
-        kk.set_alpha(ramp(t, 0.2)); h.set_alpha(ramp(t, 0.3)); a = 0.35 * np.sin(0.45 * t); sh = 0.3 + 0.25 * np.sin(0.3 * t + 1)
+        kk.set_alpha(ramp(t, 0.2)); h.set_alpha(ramp(t, 0.3))
+        skew = at[1] + 2.6; tau = max(0.0, t - skew); g = ramp(t, skew, 2.0)  # the grid stands still until the narrator comes to the shape
+        a = 0.30 * np.sin(0.4 * tau) * g; sh = 0.25 + 0.4 * np.sin(0.5 * tau) * g
         v1 = 0.52 * np.array([np.cos(a), np.sin(a)]); v2 = 0.52 * np.array([sh * np.cos(a) - np.sin(a), sh * np.sin(a) + np.cos(a)])
-        xy = ij[:, :1] * v1 + ij[:, 1:] * v2; ok = (np.abs(xy[:, 0]) < half) & (np.abs(xy[:, 1]) < half)
-        pts.set_offsets(np.c_[cx + xy[ok, 0], cy + xy[ok, 1]]); pts.set_alpha(ramp(t, at[0])); show([lab, lab2], ramp(t, at[0] + 0.8))
-        b1.set_data([cx, cx + v1[0]], [cy, cy + v1[1]]); b2.set_data([cx, cx + v2[0]], [cy, cy + v2[1]]); show([b1, b2], ramp(t, at[0] + 1.5))
+        xy = ij[:, :1] * v1 + ij[:, 1:] * v2; inside = np.clip((half - np.abs(xy).max(axis=1)) / 0.15, 0, 1)
+        grown = np.clip((t - (at[0] + 1.0 + 0.3 * reach)) / 0.3, 0, 1)  # a point appears when its number of steps has been walked
+        pts.set_offsets(np.c_[cx + xy[:, 0], cy + xy[:, 1]]); rgba = np.tile(blue, (len(ij), 1)); rgba[:, 3] = grown * inside; pts.set_facecolors(rgba)
+        home.set_alpha(ramp(t, at[0], 0.3)); lab.set_alpha(ramp(t, at[0] + 0.8))
+        lab2.set_alpha(ramp(t, at[0] + 1.0) * (1 - ramp(t, skew - 0.2, 0.4))); lab3.set_alpha(ramp(t, skew + 0.2))
+        o = np.array([cx, cy]); grow = ramp(t, at[0] + 0.3, 0.6)
+        b1.set_positions(o, o + v1 * max(grow, 1e-3)); b2.set_positions(o, o + v2 * max(grow, 1e-3)); show([b1, b2], ramp(t, at[0] + 0.3, 0.3))
+        cell.set_xy([o, o + v1, o + v1 + v2, o + v2]); cell.set_alpha(0.38 * ramp(t, skew))
         kk2.set_alpha(ramp(t, at[1]))
         for i, g_ in enumerate(seg): show(g_, ramp(t, at[1] + 0.4 + i * 0.25, 0.3))
         dots3.set_alpha(ramp(t, at[1] + 2.2)); show(shape, ramp(t, at[1] + 2.6)); l1.set_alpha(ramp(t, at[1] + 1)); l2.set_alpha(ramp(t, at[1] + 2.8))
@@ -690,30 +707,54 @@ def X_lattice(fig, T, at):
 
 
 def X_engine(fig, T, at):
-    """The engine. at: Stepanov, vanishing, whole numbers, theta lifts, the length, Claude."""
+    """The engine. at: Stepanov, vanishing, whole numbers, theta lifts, the length, Claude.
+
+    The right card shows three ideas of the narrator as they happen. The curve's touch on zero
+    flattens while a counter tells how many times over it vanishes there, and a tangent then
+    rides along the curve, since a curve has one slope at each place. On the whole numbers the
+    same short line rocks freely through one point, since a single point fixes no slope. The two
+    chains have 10 and 20 links for a reach of 100 and of 400, which is the square root.
+    """
     ax = canvas2(fig, 6); kk = kicker(ax, 0.8, 7.6, "According to the author", ORANGE); h = txt(ax, 0.8, 6.95, "The engine", 30, weight="bold")
     P1 = panel(ax, 0.8, 5.9, INK, "A descendant of Stepanov's method", "Sergei Stepanov introduced it in 1969.", 16.5, 13.5)
     P2 = panel(ax, 0.8, 4.6, BLUE, "It needs a function that vanishes", "many times over at each point.\nThat takes derivatives.", 16.5, 13.5)
     P3 = panel(ax, 0.8, 2.95, RED, "Whole numbers have no derivatives", "So the method needs a replacement.", 16.5, 13.5)
     P4 = panel(ax, 0.8, 1.75, PURPLE, "A chain of theta lifts instead", "The claimed proof replaces the derivative with it.\nA theta lift is a construction from number theory.", 16.5, 13.5)
-    card(ax, 8.6, 0.7, 6.6, 5.75); q = fig.add_axes([9.1 / 16, 3.85 / 9, 5.6 / 16, 1.9 / 9]); q.patch.set_alpha(0); q.axis("off")
-    u = np.linspace(0.15, 3.85, 800); f = np.sin(np.pi * u) ** 4
+    card(ax, 8.6, 0.7, 6.6, 5.75); qw, qh = 5.6, 1.85; q = fig.add_axes([9.1 / 16, 3.95 / 9, qw / 16, qh / 9]); q.patch.set_alpha(0); q.axis("off")
+    u = np.linspace(0.15, 3.85, 800)
     q.set_xlim(0, 4); q.set_ylim(-0.25, 1.1); q.plot([0, 4], [0, 0], color=AXIS, lw=1.2); curve, = q.plot([], [], color=BLUE, lw=2.4)
     touch = q.scatter([1, 2, 3], [0, 0, 0], s=60, color=ORANGE, zorder=4, alpha=0)
-    ql = ax.text(9.1, 6.1, "a function that touches zero very flatly", fontsize=11.5, color=MUTED, va="center")
-    ints = [ax.scatter([9.4 + i * 0.56 for i in range(10)], [3.5] * 10, s=42, color=RED, zorder=4), ax.plot([9.1, 14.7], [3.5, 3.5], color=AXIS, lw=1.0)[0],
-            ax.text(9.1, 3.13, "whole numbers are separate points", fontsize=11.5, color=MUTED, va="center")]
-    n = 22; links = [ax.add_patch(Circle((9.35 + (i % 11) * 0.5, 2.55 - (i // 11) * 0.5), 0.17, fc="none", ec=PURPLE, lw=2.2)) for i in range(n)]
-    joins = [ax.plot([9.35 + (i % 11) * 0.5 + 0.17, 9.35 + (i % 11) * 0.5 + 0.33], [2.55 - (i // 11) * 0.5] * 2, color=PURPLE, lw=2.2)[0] for i in range(n) if i % 11 != 10]
-    ln = ax.text(9.1, 1.45, "", fontsize=12, color=INK, weight="semibold", va="center")
-    cl = ax.text(9.1, 1.05, "The note says that this length was Claude's suggestion.", fontsize=11.5, color=ORANGE, va="center")
+    tangent, = q.plot([], [], color=ORANGE, lw=2.2, solid_capstyle="round", zorder=5)
+    ql = ax.text(9.1, 6.1, "a flatter touch on zero vanishes more times over", fontsize=11.5, color=MUTED, va="center")
+    order = ax.text(11.9, 4.07, "", fontsize=11, color=ORANGE, weight="semibold", ha="center", va="center")
+    x5 = 9.4 + 4 * 0.56  # the whole number through which the line rocks
+    ints = [ax.scatter([9.4 + i * 0.56 for i in range(10)], [3.45] * 10, s=42, color=RED, zorder=4), ax.plot([9.1, 14.7], [3.45, 3.45], color=AXIS, lw=1.0)[0],
+            ax.text(9.1, 2.92, "whole numbers are separate points with no slope", fontsize=11.5, color=MUTED, va="center")]
+    rock, = ax.plot([], [], color=ORANGE, lw=2.2, solid_capstyle="round", zorder=5)
+    rows = []  # the two chains, each as (label, links, count)
+    for y, reach, n in ((2.45, 100, 10), (2.03, 400, 20)):
+        rows.append((ax.text(9.1, y, f"x = {reach}", fontsize=11, color=MUTED, va="center"),
+                     [ax.add_patch(Circle((10.35 + i * 0.16, y), 0.09, fc="none", ec=PURPLE, lw=1.7)) for i in range(n)],
+                     ax.text(10.35 + (n - 1) * 0.16 + 0.3, y, f"{n} lifts", fontsize=11, color=PURPLE, weight="semibold", va="center")))
+    ln = ax.text(9.1, 1.5, "", fontsize=12, color=INK, weight="semibold", va="center")
+    cl = ax.text(9.1, 1.08, "The note says that this length was Claude's suggestion.", fontsize=11.5, color=ORANGE, va="center")
     def up(t):
         kk.set_alpha(ramp(t, 0.2)); h.set_alpha(ramp(t, 0.3)); show(P1, ramp(t, at[0])); show(P2, ramp(t, at[1])); show(P3, ramp(t, at[2])); show(P4, ramp(t, at[3]))
-        k = int(ramp(t, at[1], 3) * len(u)); curve.set_data(u[:k], f[:k]); touch.set_alpha(ramp(t, at[1] + 2.5)); ql.set_alpha(ramp(t, at[1]))
-        show(ints, ramp(t, at[2])); m = int(ramp(t, at[3], max(at[4] - at[3], 2)) * n)
-        for i, c in enumerate(links): c.set_alpha(1 if i < m else 0)
-        for i, j in enumerate(joins): j.set_alpha(1 if i + 1 < m else 0)
-        ln.set_alpha(ramp(t, at[4])); ln.set_text("For a prime count up to x, the chain is about √x lifts long.")
+        m = 1 + 3 * ramp(t, at[1] + 2.4, 3.0); f = np.abs(np.sin(np.pi * u)) ** (2 * m)  # the touch on zero goes from order 2 to order 8
+        k = int(ramp(t, at[1], 2.0) * len(u)); curve.set_data(u[:k], f[:k]); touch.set_alpha(ramp(t, at[1] + 1.8)); ql.set_alpha(ramp(t, at[1]))
+        order.set_text(f"vanishes {2 * int(round(m))} times over"); order.set_alpha(ramp(t, at[1] + 2.0))
+        # a tangent rides back and forth over the top of one arch, drawn 0.7 units long whatever its slope
+        ride = at[1] + 5.6; w = 1.5 + 0.10 * np.sin(0.9 * (t - ride)); sw = np.sin(np.pi * w)
+        slope = 2 * m * np.pi * np.abs(sw) ** (2 * m - 1) * np.sign(sw) * np.cos(np.pi * w)
+        dx, dy = qw / 4, slope * qh / 1.35; r = 0.35 / np.hypot(dx, dy); fw = np.abs(sw) ** (2 * m)
+        tangent.set_data([w - r, w + r], [fw - slope * r, fw + slope * r]); tangent.set_alpha(ramp(t, ride))
+        show(ints, ramp(t, at[2])); tilt = np.radians(40) * np.sin(1.5 * (t - at[2]))
+        rock.set_data([x5 - 0.5 * np.cos(tilt), x5 + 0.5 * np.cos(tilt)], [3.45 - 0.5 * np.sin(tilt), 3.45 + 0.5 * np.sin(tilt)]); rock.set_alpha(ramp(t, at[2] + 0.6))
+        for (label, links, total), t0, span in zip(rows, (at[3], at[4]), (2.0, 2.5)):
+            label.set_alpha(ramp(t, t0)); shown = int(ramp(t, t0 + 0.3, span) * len(links) + 1e-6)
+            for i, c in enumerate(links): c.set_alpha(1 if i < shown else 0)
+            total.set_alpha(ramp(t, t0 + 0.3 + span))
+        ln.set_alpha(ramp(t, at[4] + 1.0)); ln.set_text("For a prime count up to x, the chain is about √x lifts long.")
         cl.set_alpha(ramp(t, at[5]))
     return up
 

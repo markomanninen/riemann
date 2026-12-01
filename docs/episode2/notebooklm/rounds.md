@@ -321,3 +321,33 @@ Marko listened to the upload and objected to the five seconds of silence where t
 - The mute list keeps one entry, the word “four”, which stays audible. No passage of this video is silenced.
 - Three scene files were rendered again, the scene of the two numbers and two tours whose frame counts changed by one frame.
 - The chapter times after 3:39 moved 4.5 seconds earlier, and the description on YouTube has the new times.
+
+## The pictures of the geometry and the engine, 22 November 2026
+
+Marko asked what the two small pictures in chapter 6 are for, the grid of dots in the geometry scene and the curve with a row of dots in the engine scene. Both moved while the narrator spoke, and neither showed what the narrator said. More caption text would only have named their parts, so both pictures now show the mechanism.
+
+The geometry scene has these steps:
+
+- One point appears with two orange arrows, the two steps of the lattice.
+- The grid grows outward from that point as the steps are repeated, under the caption “two steps, repeated, reach every point”.
+- When the narrator says that the size has one piece for the shape of the lattice, the cell between the two steps is filled in purple, the colour of the shape piece on the right, and the caption changes to “the cell between the steps shows its shape”.
+- The two steps then skew and turn slowly, so the cell changes its shape while the grid stays regular.
+
+The engine scene has these steps:
+
+- The touch of the curve on zero flattens while a counter under it runs from “vanishes 2 times over” to “vanishes 8 times over”, under the caption “a flatter touch on zero vanishes more times over”.
+- A short orange line rides over one arch of the curve as its tangent, and the tilt of the tangent is the derivative that the narrator names.
+- The same orange line rocks freely through one dot of the row of whole numbers, above the caption “whole numbers are separate points with no slope”.
+- Two chains of rings stand for the theta lifts, one with 10 links next to “x = 100” and one with 20 links next to “x = 400”, above the sentence that the chain is about √x lifts long.
+
+Marko saw both pictures as stills at six moments each and asked for the render, the build and a new upload.
+
+What was checked.
+
+- The audit found no fault in the 40 scenes. It reports 0 texts outside, 0 overlaps, 0 texts across a card border, 0 near-empty moments and 0 texts with low contrast.
+- Both scenes kept their lengths of 30.3 and 35.6 seconds, so the chapter times of the description hold.
+- Frames of the finished file were read as pictures at six moments of each scene. They show the steps listed above at the moments at which the narrator speaks of them.
+- The sound of the finished file was transcribed from 8:00 to 9:42. The narration of both scenes and of the half minute after them is whole.
+- The finished file is 12.65 minutes long, as before, and it decodes without an error.
+
+The file was uploaded to YouTube as an unlisted video with the same metadata and thumbnail. YouTube reports it as processed in HD, 12 minutes 39 seconds long and not made for kids, with the title and the description of the metadata file. The previous upload was deleted after that. Nobody has watched the new upload in full yet.
