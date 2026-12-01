@@ -1,0 +1,23 @@
+{
+ "title": "From above to the file that holds the one line at the goal of the route, lit with everything it rests on",
+ "captions": false,
+ "labels": false,
+ "steps": [
+  {
+   "view": "map",
+   "move": 0,
+   "hold": 0.3
+  },
+  {
+   "module": "TopPlug",
+   "move": 3.5,
+   "camera": {
+    "d": 1.2
+   }
+  },
+  {
+   "orbit": 18,
+   "move": 6
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "title": "From the file of station 6 up to the summit, which is then lit with the files it rests on and the files built on it, while the camera moves closer",
+ "captions": false,
+ "labels": true,
+ "steps": [
+  {
+   "view": "mountain",
+   "move": 0,
+   "hold": 0
+  },
+  {
+   "module": "LipschitzWeightAndMinimum",
+   "select": false,
+   "move": 0,
+   "hold": 0.4,
+   "camera": {
+    "d": 1.25
+   }
+  },
+  {
+   "module": "MainConclusion",
+   "select": false,
+   "move": 2.8,
+   "hold": 0,
+   "camera": {
+    "d": 1.5
+   }
+  },
+  {
+   "module": "MainConclusion",
+   "move": 3.6,
+   "hold": 0.3,
+   "dim": 0.5,
+   "camera": {
+    "d": 1.1
+   }
+  }
+ ]
+}

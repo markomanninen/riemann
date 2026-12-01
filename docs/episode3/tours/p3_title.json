@@ -1,0 +1,29 @@
+{
+ "title": "The whole landscape in the right third of the frame, drifting slowly, with the camera of the opening card of Part 2",
+ "captions": false,
+ "labels": false,
+ "steps": [
+  {
+   "view": "mountain",
+   "move": 0,
+   "hold": 0.3,
+   "camera": {
+    "tx": -1.771,
+    "ty": -0.357,
+    "d": 5.6,
+    "az": -1.12
+   }
+  },
+  {
+   "view": "mountain",
+   "move": 10,
+   "hold": 0.5,
+   "camera": {
+    "tx": -1.581,
+    "ty": -0.502,
+    "d": 5.28,
+    "az": -0.984
+   }
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "title": "The route lit in the whole landscape, turning slowly, for the closing sentences and the credits",
+ "captions": false,
+ "labels": false,
+ "steps": [
+  {
+   "view": "mountain",
+   "move": 0,
+   "hold": 0
+  },
+  {
+   "module": "TopPlug",
+   "move": 2,
+   "hold": 0,
+   "camera": {
+    "d": 3.0
+   }
+  },
+  {
+   "orbit": 80,
+   "move": 70
+  }
+ ]
+}

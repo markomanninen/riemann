@@ -1,0 +1,72 @@
+{
+ "title": "The four parts that the top of the route joins, lit one after another, and then the line that joins them",
+ "captions": false,
+ "labels": true,
+ "steps": [
+  {
+   "view": "mountain",
+   "move": 0,
+   "hold": 1
+  },
+  {
+   "module": "ZeroFreeOfRpowWindow",
+   "move": 3,
+   "hold": 1,
+   "camera": {
+    "d": 2.6
+   }
+  },
+  {
+   "orbit": 18,
+   "move": 8
+  },
+  {
+   "module": "LevelGmLeOnFamilyScales",
+   "move": 3,
+   "hold": 1,
+   "camera": {
+    "d": 2.6
+   }
+  },
+  {
+   "orbit": 18,
+   "move": 8
+  },
+  {
+   "module": "SupplyChi",
+   "move": 3,
+   "hold": 1,
+   "camera": {
+    "d": 2.6
+   }
+  },
+  {
+   "orbit": 18,
+   "move": 8
+  },
+  {
+   "module": "TopShape",
+   "move": 3,
+   "hold": 1,
+   "camera": {
+    "d": 2.6
+   }
+  },
+  {
+   "orbit": 18,
+   "move": 8
+  },
+  {
+   "module": "TopPlug",
+   "move": 3,
+   "hold": 1,
+   "camera": {
+    "d": 2.8
+   }
+  },
+  {
+   "orbit": 25,
+   "move": 12
+  }
+ ]
+}

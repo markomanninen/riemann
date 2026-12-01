@@ -1,0 +1,30 @@
+{
+ "title": "From the whole landscape to the file of station 4, which is then lit with the files it rests on and the files built on it, while the camera moves closer, for the pause between the halves",
+ "captions": false,
+ "labels": false,
+ "steps": [
+  {
+   "view": "mountain",
+   "move": 0,
+   "hold": 0.4
+  },
+  {
+   "module": "ChTop",
+   "select": false,
+   "move": 3.2,
+   "hold": 0,
+   "camera": {
+    "d": 1.25
+   }
+  },
+  {
+   "module": "ChTop",
+   "move": 3.2,
+   "hold": 0.3,
+   "dim": 0.5,
+   "camera": {
+    "d": 0.8
+   }
+  }
+ ]
+}

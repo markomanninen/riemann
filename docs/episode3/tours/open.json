@@ -1,0 +1,16 @@
+{
+ "title": "The whole landscape of the formal text, turning slowly, for the opening and the figures of the text",
+ "captions": false,
+ "labels": true,
+ "steps": [
+  {
+   "view": "mountain",
+   "move": 0,
+   "hold": 2
+  },
+  {
+   "orbit": 70,
+   "move": 46
+  }
+ ]
+}

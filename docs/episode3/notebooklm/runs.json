@@ -1,0 +1,99 @@
+{
+ "notebook_id": "7672caa9-e12e-4761-9f49-d73d14226f73",
+ "runs": [
+  {
+   "version": "v1",
+   "started": "2026-11-24T21:09",
+   "video_a": {
+    "format": "explainer",
+    "source_id": "18e1bc2c-8083-435b-8341-5665a1d8367a",
+    "artifact_id": "00e7b2ce-8baf-4750-ac90-5d600be3bc4b"
+   },
+   "video_b": {
+    "format": "explainer",
+    "source_id": "66b9f5b9-0a36-4621-9245-857645aaca47",
+    "artifact_id": "4a4d9f65-91c8-41d2-bbc8-6ba47c709a76"
+   }
+  },
+  {
+   "version": "v2",
+   "started": "2026-11-24T21:32",
+   "video_a": {
+    "format": "explainer",
+    "source_id": "031c0a32-70d1-4d9a-b8fe-1a7367d9593f",
+    "artifact_id": "7c17d860-6e5d-468b-a0fb-7af165d68fc5"
+   },
+   "video_b": {
+    "format": "explainer",
+    "source_id": "a9839dd8-583c-466a-aae0-a608ea1a16d1",
+    "artifact_id": "47e555f9-f2ba-42a2-a4be-8cd45a313967"
+   }
+  },
+  {
+   "version": "v3",
+   "started": "2026-11-24T21:56",
+   "video_a": {
+    "format": "explainer",
+    "source_id": "08b327bc-f195-497f-ad4d-634abceae45d",
+    "artifact_id": "3ea7ae06-5b59-4bc0-883d-1da2d4543727"
+   },
+   "video_b": {
+    "format": "explainer",
+    "source_id": "7d6b7ee7-1b6c-4c3f-b12d-65f9e9090ca1",
+    "artifact_id": "740c24da-e60e-4b95-b164-8d9a21f75782"
+   }
+  },
+  {
+   "version": "v3t2",
+   "started": "2026-11-24T21:57",
+   "video_a": {
+    "format": "explainer",
+    "source_id": "4f2971ea-94cd-459a-9084-ae36f02decd1",
+    "artifact_id": "0a6f9b7d-4e79-4e8f-8873-21e08cdb0fa5"
+   }
+  },
+  {
+   "version": "v3t3",
+   "started": "2026-11-24T21:57",
+   "video_a": {
+    "format": "explainer",
+    "source_id": "271005eb-fd8a-44e9-9dde-006b321f037e",
+    "artifact_id": "9ff5e2f0-4148-4faa-bcc9-0649f5530a35"
+   }
+  },
+  {
+   "version": "v4a1",
+   "started": "2026-11-24T22:14",
+   "video_a": {
+    "format": "explainer",
+    "source_id": "a5900429-1233-4da0-9da7-ac236f179d68",
+    "artifact_id": "78ad16b8-dbfb-4425-9b0f-e1fb0529d1bc"
+   }
+  },
+  {
+   "version": "v4b1",
+   "started": "2026-11-24T22:14",
+   "video_b": {
+    "format": "explainer",
+    "source_id": "a4b00e6c-d880-4e2e-9733-f0b87d0e945c",
+    "artifact_id": "cb283c6e-dadd-49f7-b575-575642642abc"
+   }
+  },
+  {
+   "version": "v4a2",
+   "started": "2026-11-24T22:15",
+   "video_a": {
+    "format": "explainer",
+    "source_id": "93dab768-a880-4e02-8696-3015f57c6cbb"
+   }
+  },
+  {
+   "version": "v4b2",
+   "started": "2026-11-24T22:16",
+   "video_b": {
+    "format": "explainer",
+    "source_id": "7524c3fa-fa63-43e4-b178-1971b6239890"
+   }
+  }
+ ]
+}

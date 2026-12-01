@@ -43,9 +43,10 @@ def main():
     # Upper band darkened, the primes and the density curve stay visible below
     im = base("title", lambda u, v: int(255 * max(0.0, min(1.0, 1.4 - v * 2.2))), dy=130)
     d = ImageDraw.Draw(im)
-    spaced(d, (72, 58), "THE RIEMANN HYPOTHESIS", SANS(30), GOLD, 4)
+    x = spaced(d, (72, 58), "THE RIEMANN HYPOTHESIS", SANS(30), GOLD, 4)
+    chip(d, int(x) + 28, 48, "PART 1", SANS(28), BG, GOLD)
     d.text((66, 100), "Predicting Primes", font=SERIF(150), fill=INK)
-    d.text((72, 290), "What AI proved in 2026", font=SANS(52, "Medium"), fill=BLUE)
+    d.text((72, 290), "The error in counting primes", font=SANS(52, "Medium"), fill=BLUE)
     return im
 
 
@@ -60,14 +61,14 @@ def podcast():
     return im
 
 
-def tour_frame(clip, second, dy=0, zoom=1.0):
-    """One frame of a tour clip of Part 2, laid over the background colour of the thumbnails.
+def tour_frame(clip, second, dy=0, zoom=1.0, episode="episode2"):
+    """One frame of a tour clip, laid over the background colour of the thumbnails.
 
     Only what the clip draws on its own background is kept, as in the scenes of the video. The
     frame is scaled to the width of the thumbnail times zoom and moved down by dy pixels.
     """
     w, h = int(W * zoom), int(H * zoom)
-    raw = subprocess.run(["ffmpeg", "-loglevel", "quiet", "-ss", str(second), "-i", need(SOURCES / "episode2" / "tours" / f"{clip}.mp4"), "-frames:v", "1",
+    raw = subprocess.run(["ffmpeg", "-loglevel", "quiet", "-ss", str(second), "-i", need(SOURCES / episode / "tours" / f"{clip}.mp4"), "-frames:v", "1",
                           "-vf", f"scale={w}:{h}:flags=lanczos", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
     f = np.frombuffer(raw, np.uint8).reshape(h, w, 3).astype(np.float32)
     own = np.median(np.concatenate([f[:4].reshape(-1, 3), f[-4:].reshape(-1, 3)]), axis=0)
@@ -87,13 +88,27 @@ def part2():
     x = spaced(d, (72, 58), "THE RIEMANN HYPOTHESIS", SANS(30), GOLD, 4)
     chip(d, int(x) + 28, 48, "PART 2", SANS(28), BG, GOLD)
     d.text((66, 100), "Predicting Primes", font=SERIF(150), fill=INK)
-    d.text((72, 290), "The claimed proof nobody has read", font=SANS(52, "Medium"), fill=BLUE)
+    d.text((72, 290), "A claimed proof, written in Lean", font=SANS(52, "Medium"), fill=BLUE)
+    return im
+
+
+def part3(clip="p3_b1", second=1.3, dy=150, zoom=1.12, fade=(0.5, 0.16)):
+    # The landscape of the formal text with the names of its folders, the map that Part 3 reads, fills the lower part and fades out under the title
+    land = tour_frame(clip, second, dy=dy, zoom=zoom, episode="episode3")
+    v = (np.arange(H, dtype=np.float32) / H)[:, None, None]
+    keep = np.clip((v - fade[0]) / fade[1], 0, 1) ** 1.3  # none of the landscape above the first share of the height, all of it below the sum of the two
+    im = Image.fromarray(np.clip(np.array(BG, np.float32) + land * keep * 1.25, 0, 255).astype(np.uint8))
+    d = ImageDraw.Draw(im)
+    x = spaced(d, (72, 58), "THE RIEMANN HYPOTHESIS", SANS(30), GOLD, 4)
+    chip(d, int(x) + 28, 48, "PART 3", SANS(28), BG, GOLD)
+    d.text((66, 100), "Predicting Primes", font=SERIF(150), fill=INK)
+    d.text((72, 290), "The route in six stations", font=SANS(52, "Medium"), fill=BLUE)
     return im
 
 
 if __name__ == "__main__":
     out = build_dir("thumbnails")
-    for name, fn in (("main", main), ("podcast", podcast), ("part2", part2)):
+    for name, fn in (("main", main), ("podcast", podcast), ("part2", part2), ("part3", part3)):
         p = out / f"thumb_{name}.jpg"
         fn().save(p, quality=90, optimize=True)
         print(p, round(p.stat().st_size / 1e3), "kB")

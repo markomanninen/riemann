@@ -1,0 +1,28 @@
+{
+ "title": "Predicting Primes Part 3 – The Route of the Claimed Proof in Six Stations",
+ "description": "The claimed proof of the Riemann Hypothesis that Levent Alpöge published on 20 November 2026 exists only as computer code for the proof checker Lean. Part 2 of this series ended with the remark that nobody had read it. This part gives a first reading of its whole route, from the zeros of the zeta function to the exponent one half in the error of the prime count.\n\nThe reading comes from a reader's map. An AI model read the formal text statement by statement and wrote down in ordinary mathematical language what each statement says and which statements it uses. A second AI model, built by another company, checked those claims against the formal text. No mathematician has checked the map yet, so the video presents it as a reading and the proof as a claim.\n\nThe route has six stations, and the video tells them backwards from the goal. They are a statement about zeros with a window for a ceiling, an auxiliary field with two primes, a sum over primes in classes, one slope held between two bounds, a chain of lifts, and the step that gives the exponent one half. The last scene shows how the four parts of the route fit together and names the three premises that the rest of the formal text has to prove. Every example on the screen uses small computed numbers and is marked as an example.\n\nThe counts of files and declarations in the video are those of 24 November 2026, when the formal text had about 149,000 files. On 25 November 2026 its authors replaced that text with a condensed edition, and a later part of the series opens with an update. On 24 November 2026 the end-to-end run of the machine checks had not finished.\n\nThe written commentary on the route, with the list of claims behind the video\nhttps://github.com/markomanninen/riemann-hypothesis/blob/main/verification/strategy/README.md\n\nThe landscape of the formal text is open for exploring in the browser.\nhttps://markomanninen.github.io/riemann-hypothesis/\n\nPart 1 explains the Riemann Hypothesis itself and the result of autumn 2026.\nhttps://youtu.be/i6QUqaLGw-8\n\nPart 2 tells what was announced and how a machine checks a proof.\nhttps://youtu.be/ZCpO484K2kk\n\nChapters\n0:00 A first reading of the whole route\n2:23 Six stations and how they hang together\n3:26 Station 1, a statement about zeros with a window\n5:04 Station 2, an auxiliary field and two primes\n7:51 Station 3, from characters to primes in classes\n9:24 Station 4, one slope between two bounds\n12:54 Station 5, a chain of lifts\n15:30 Station 6, the exponent one half\n17:51 How the stations fit together\n21:11 Closing words and credits\n\nSources\nLevent Alpöge, “remark”, with the Lean code, 20 November 2026, https://alpo.ge/remark.pdf\nThe numbers of the code were counted from its files or come from the notes of the people who check it.\nThe reader's map, its checks and the scripts that count the declarations, https://github.com/markomanninen/riemann-hypothesis/tree/main/verification\n\nThe pictures are drawn with Manim, with camera runs over the formal text from the proof explorer. The narration is an AI-generated voice from an original script.\n\n© 2026 Marko T. Manninen",
+ "tags": [
+  "Riemann Hypothesis",
+  "Riemann Hypothesis proof",
+  "Levent Alpöge",
+  "Claude",
+  "Lean",
+  "Lean 4",
+  "proof checker",
+  "formal verification",
+  "AI mathematics",
+  "prime numbers",
+  "zeta function",
+  "Dirichlet L-functions",
+  "Dirichlet characters",
+  "lattices",
+  "Young diagrams",
+  "analytic number theory",
+  "number theory",
+  "math explainer",
+  "Predicting Primes"
+ ],
+ "categoryId": "27",
+ "defaultLanguage": "en",
+ "defaultAudioLanguage": "en"
+}

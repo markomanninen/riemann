@@ -1,0 +1,7 @@
+# Edit list for the chosen narration of Part 3, the first half of round v3 and the second half of
+# round v4. Each line is a passage that the script lacks. The wording follows the Whisper
+# transcript, and every cut runs from one pause of the narrator to the next.
+# The narrator read the instruction for the slides aloud.
+You're going to see these six stations as six stops ||| for whichever scene we're currently in.
+# The second half opened with an agenda of its four sections.
+Our route today covers ||| Here we'll look at the four key conditions.

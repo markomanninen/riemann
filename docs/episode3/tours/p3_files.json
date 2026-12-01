@@ -1,0 +1,16 @@
+{
+ "title": "Every file of the formal text as a dot, from straight above, turning slowly, for the count of the files",
+ "captions": false,
+ "labels": false,
+ "steps": [
+  {
+   "view": "map",
+   "move": 0,
+   "hold": 0
+  },
+  {
+   "orbit": 30,
+   "move": 14
+  }
+ ]
+}

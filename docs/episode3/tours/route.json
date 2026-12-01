@@ -1,0 +1,38 @@
+{
+ "title": "The route from the summit through one file of each station",
+ "captions": false,
+ "labels": true,
+ "steps": [
+  {
+   "view": "mountain",
+   "move": 0,
+   "hold": 1
+  },
+  {
+   "orbit": 15,
+   "move": 4
+  },
+  {
+   "chain": [
+    "MainConclusion",
+    "TopPlug",
+    "ZeroFreeOfRpowWindow",
+    "PairShare",
+    "ChBalance",
+    "ChTop",
+    "NumbersLink",
+    "LipschitzWeightAndMinimum"
+   ],
+   "move": 3,
+   "hop": 2.2,
+   "distance": 1.7,
+   "turn": 2,
+   "hold": 3
+  },
+  {
+   "view": "mountain",
+   "move": 4,
+   "hold": 6
+  }
+ ]
+}

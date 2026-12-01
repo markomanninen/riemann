@@ -1,0 +1,22 @@
+{
+ "title": "The whole formal text from straight above, then the camera descends while the files rise by their height, for the first sentences of Part 3",
+ "captions": false,
+ "labels": false,
+ "steps": [
+  {
+   "view": "map",
+   "move": 0,
+   "hold": 0
+  },
+  {
+   "pose": {
+    "pol": 0.8,
+    "zs": 0.55,
+    "tz": 0.14,
+    "d": 2.8,
+    "az": -0.9
+   },
+   "move": 11
+  }
+ ]
+}

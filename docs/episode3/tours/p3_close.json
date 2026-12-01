@@ -1,0 +1,45 @@
+{
+ "title": "The route drawn through the landscape from the summit, then the landscape grows and turns slowly, for the closing sentences and the credits",
+ "captions": false,
+ "labels": false,
+ "steps": [
+  {
+   "view": "mountain",
+   "move": 0,
+   "hold": 0
+  },
+  {
+   "chain": [
+    "MainConclusion",
+    "TopPlug",
+    "ZeroFreeOfRpowWindow",
+    "PairShare",
+    "ChBalance",
+    "ChTop",
+    "NumbersLink",
+    "LipschitzWeightAndMinimum"
+   ],
+   "move": 1.5,
+   "hop": 0.5,
+   "distance": 2.6,
+   "turn": 3,
+   "hold": 0,
+   "dim": 0.45
+  },
+  {
+   "pose": {
+    "tx": 0,
+    "ty": 0,
+    "tz": 0.16,
+    "d": 1.6
+   },
+   "move": 8,
+   "dim": 0.45
+  },
+  {
+   "orbit": 40,
+   "move": 18,
+   "dim": 0.45
+  }
+ ]
+}

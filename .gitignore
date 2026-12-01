@@ -22,3 +22,6 @@ __pycache__/
 
 # Interview and narration transcripts stay local
 transcripts/
+
+# Manim writes its own render cache
+media/
