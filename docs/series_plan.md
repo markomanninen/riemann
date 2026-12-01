@@ -27,8 +27,8 @@ Marko set these rules with the approval.
 | Part | Stations | Steps of the commentary | Rows of the list of claims |
 |---|---|---|---|
 | 4 | 1, zeros from a one-sided bound | 1 and 2 | 1.1 to 2.3 |
-| 5 | 2, an auxiliary field and two primes, and 3, from characters to primes in classes | 3 and 4 | 3.1 to 4.4 |
-| 6 | 4, one slope between two bounds | 5 and 8, with the lattices and maps of 6 | 5.1 to 5.5, 6.1 to 6.3, 8.1 to 8.5 |
+| 5 | 2, an auxiliary field built on one prime, and 3, from the places of the field to primes in one class | 3 and 4 | 3.1 to 4.4 |
+| 6 | 4, one covolume between two bounds | 5 and 8, with the lattices and maps of 6 | 5.1 to 5.5, 6.1 to 6.3, 8.1 to 8.5 |
 | 7 | 5, a chain of lifts | 6 and 7 | 6.4, 6.5, 7.1 to 7.4 |
 | 8 | 6, the exponent one half, and the summing up | 9, with the supply of the premises | 9.1 to 9.4, 10.1, 10.2 |
 
@@ -36,7 +36,7 @@ The sizes are estimates from Part 3. A part that grows past about fifteen minute
 
 ## The form of a part
 
-1. The place on the route, with the route map, and what the station takes as given and what it claims. Part 4 starts with a dated overall picture of the condensed edition. It names the edition and its size on the day of scripting, shows the six stations with their names in this edition, and shows where the weight of the argument lies, with the lower bound of station 4 as the largest part of the text.
+1. The place on the route, with the route map, and what the station takes as given and what it claims. Part 4 starts with a dated overall picture of the condensed edition. It names the edition and its size on the day of scripting, shows the six stations with their names in this edition, and shows where the weight of the argument lies, with the lower bound of station 4 as the largest part of the text. Its matter is in `docs/episode4/overall_picture.md`.
 2. The argument with its concepts and formulas, derived step by step, and with a small computed example that is marked as one.
 3. What is new and what is known at the station.
 4. What the part leaves untold and which branch of the formal text holds it.
