@@ -45,5 +45,5 @@ A picture can show the route map with each station sized by its share, so that s
 ## Open points before scripting
 
 - The plan of the parts gives station 4 one part. With 72 % of the argument it likely needs two, which is a decision for Marko when Part 6 is planned.
-- Why m is taken near √x and not larger is not yet found in the Lean text. The opening can say that m near √x gives the exponent, and leaves the reason to Part 8.
+- The reason why m is taken near √x and not larger was found on 2 December 2026 and is recorded in `verification/strategy/new-edition/route.md`. The main inequality divides the error by m, while the loss of divisibility at the level N grows like m², since the loss per dimension and log N are both proportional to m. That loss must stay below f·x·b times powers of log b, which allows m up to about √x. The opening can say that m near √x gives the exponent, and Part 8 derives the balance.
 - The station names above are proposals from the readings. They go into the picture script only after Marko has seen them.
